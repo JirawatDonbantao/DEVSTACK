@@ -17,8 +17,9 @@ module.exports = defineConfig({
     { name: "mobile", use: { ...devices["Pixel 7"] } },
   ],
   webServer: {
-    command: `npm.cmd run dev -- --hostname 127.0.0.1 --port ${port}`,
+    command: `npm.cmd run ${process.env.PLAYWRIGHT_PRODUCTION === "1" ? "start" : "dev"} -- --hostname 127.0.0.1 --port ${port}`,
+    env: { DEVSTACK_UI_AUDIT: "1" },
     url: baseURL,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: false,
   },
 });

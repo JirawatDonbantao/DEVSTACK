@@ -1,16 +1,23 @@
 const { expect, test } = require("@playwright/test");
 
 const connectedRoutes = [
-  ["/", "Choose tools with reasons, not hype."],
-  ["/about", "Decisions before dependencies"],
-  ["/builder", "Build your own stack"],
-  ["/compare", "Compare technologies"],
-  ["/favorites", "Favorites"],
-  ["/learning-paths", "Learning paths"],
-  ["/recommend", "Find a stack that fits"],
-  ["/stacks", "Stack templates"],
-  ["/technologies", "Explore technologies"],
+  ["/", "Choose your project’s tools."],
+  ["/about", "About DEVSTACK"],
+  ["/builder", "Stack builder isn’t available yet."],
+  ["/compare", "Compare tools"],
+  ["/favorites", "Saved items isn’t available yet."],
+  ["/learning-paths", "Learning paths isn’t available yet."],
+  ["/recommend", "Stack recommendations isn’t available yet."],
+  ["/stacks", "Start with an example"],
+  ["/technologies", "Find the right tool"],
 ];
+
+test("an unknown route exposes the page heading and a way home", async ({ page }) => {
+  await page.goto("/unknown-foundation-route");
+  await expect(page.getByRole("heading", { level: 1, name: "Page not found." })).toBeVisible();
+  await page.getByRole("link", { name: "Return home" }).click();
+  await expect(page).toHaveURL(/\/$/);
+});
 
 test("the shared shell leads from Home to Explore", async ({ page }) => {
   await page.goto("/");
@@ -18,7 +25,7 @@ test("the shared shell leads from Home to Explore", async ({ page }) => {
   await expect(
     page.getByRole("heading", {
       level: 1,
-      name: "Choose tools with reasons, not hype.",
+      name: "Choose your project’s tools.",
     }),
   ).toBeVisible();
 
@@ -38,7 +45,7 @@ test("the shared shell leads from Home to Explore", async ({ page }) => {
 
   await expect(page).toHaveURL(/\/technologies$/);
   await expect(
-    page.getByRole("heading", { level: 1, name: "Explore technologies" }),
+    page.getByRole("heading", { level: 1, name: "Find the right tool" }),
   ).toBeVisible();
 });
 
@@ -85,9 +92,9 @@ test("the mobile navigation remains reachable in a short landscape viewport", as
   expect(dialogBox.y).toBeGreaterThanOrEqual(0);
   expect(dialogBox.y + dialogBox.height).toBeLessThanOrEqual(360);
 
-  const recommendationLink = dialog.getByRole("link", { name: "Find my stack" });
-  await recommendationLink.scrollIntoViewIfNeeded();
-  await expect(recommendationLink).toBeVisible();
+  const lastLink = dialog.getByRole("link", { name: "Compare" });
+  await lastLink.scrollIntoViewIfNeeded();
+  await expect(lastLink).toBeVisible();
 });
 
 test("motion is disabled when the user requests reduced motion", async ({ page }) => {

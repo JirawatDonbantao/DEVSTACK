@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "react",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/react.svg",
+    "sha256": "AB9136A1A4A8BE72AC6743E1BDD1912D878BD68D57787EA7A6C6838E3B23C01C",
+    "status": "downloaded"
+  },
+  {
+    "slug": "typescript",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/typescript.svg",
+    "sha256": "7F023E8D1E767370306EC9437D2DE5D5AF97491D6208DD7799A3808A7C10A36A",
+    "status": "downloaded"
+  },
+  {
+    "slug": "javascript",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/javascript.svg",
+    "sha256": "C9BE35A7A861EBE80AE4EE706D05004B99EE59FC63DB69DA6DCC10776718434B",
+    "status": "downloaded"
+  },
+  {
+    "slug": "python",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/python.svg",
+    "sha256": "AD9468E1C4903F73AE7EEBFBE980F0F727A10DB695BE3D914E7D8BD25356A862",
+    "status": "downloaded"
+  },
+  {
+    "slug": "fastapi",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/fastapi.svg",
+    "sha256": "AF0BDD5FD3F16A49E341089049418AF7B02A04EEFDC088B2E26C4524FA8B75D1",
+    "status": "downloaded"
+  },
+  {
+    "slug": "postgresql",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/postgresql.svg",
+    "sha256": "C8CCADBD88C9312C2AD3734C4861B31D3485CE179EE91D64793143F83CFA745C",
+    "status": "downloaded"
+  },
+  {
+    "slug": "drizzle",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/drizzle.svg",
+    "sha256": "DBE13DDF4A2C69EE6379E29EDCD82584C13499B59304D94B2D29631527B9A46D",
+    "status": "downloaded"
+  },
+  {
+    "slug": "sqlalchemy",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/sqlalchemy.svg",
+    "sha256": "5AA18CA002DBA2DD9442B595211FF687B20913AE7F150E091A442BDAF85070FF",
+    "status": "downloaded"
+  },
+  {
+    "slug": "vitest",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/vitest.svg",
+    "sha256": "216EF31FA83484D7C42FA9CAAE00A857D3756CB6158516DD395799F2B6631D5C",
+    "status": "downloaded"
+  },
+  {
+    "slug": "tailwindcss",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/tailwindcss.svg",
+    "sha256": "5D4EDE3C95DA824F543C6EEFBE7C78B45ECCE6796F6633DE196DD712A7841140",
+    "status": "downloaded"
+  },
+  {
+    "slug": "nextdotjs",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/nextdotjs.svg",
+    "sha256": "593E14DA3DDB65BE4C8FA6A178F2F48A01A8BD39EA384F679CD7182B520DA502",
+    "status": "downloaded"
+  },
+  {
+    "slug": "vercel",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/vercel.svg",
+    "sha256": "57F1E4135486C566E9878FDDD259F7F6BF8EC43F31E7E6E38A36D9E814A1C0E0",
+    "status": "downloaded"
+  }
+]

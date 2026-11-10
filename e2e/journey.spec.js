@@ -1,0 +1,56 @@
+const { expect, test } = require("@playwright/test");
+
+// The v1 journey: Home → Explore → search + filter → detail → back to results → compare.
+test("a visitor can find a tool, read it, go back to results and compare", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Explore tools" }).first().click();
+  await expect(page).toHaveURL(/\/technologies$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Find the right tool" })).toBeVisible();
+
+  await page.getByLabel("Search tools").fill("python");
+  await page.getByRole("button", { name: "Search" }).click();
+  await expect(page).toHaveURL(/q=python/);
+  await page.getByRole("navigation", { name: "Filter by role" }).getByRole("link", { name: "Server" }).click();
+  await expect(page).toHaveURL(/q=python/);
+  await expect(page).toHaveURL(/role=backend/);
+  await expect(page.getByRole("status")).toHaveText("2 tools");
+
+  await page.getByRole("link", { name: "FastAPI", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "FastAPI" })).toBeVisible();
+  await expect(page.getByText("Source-checked")).toBeVisible();
+  await expect(page.getByRole("link", { name: /Read FastAPI documentation/ })).toHaveAttribute("href", /^https:\/\/fastapi\.tiangolo\.com\//);
+
+  await page.getByRole("link", { name: "← Back to results" }).click();
+  await expect(page).toHaveURL(/q=python/);
+  await expect(page).toHaveURL(/role=backend/);
+  await expect(page.getByLabel("Search tools")).toHaveValue("python");
+
+  await page.getByRole("button", { name: "Compare FastAPI" }).click();
+  await page.getByRole("button", { name: "Compare Django" }).click();
+  const tray = page.getByRole("region", { name: "Compare selection" });
+  await expect(tray).toContainText("FastAPI");
+  await tray.getByRole("link", { name: "Compare 2 tools" }).click();
+
+  await expect(page).toHaveURL(/\/compare\?items=fastapi,django$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Compare tools" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Main trade-off" })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("link", { name: "Django", exact: true })).toBeVisible();
+});
+
+test("unknown tool and stack addresses return a 404 page", async ({ page }) => {
+  for (const path of ["/technologies/not-a-tool", "/stacks/not-a-stack"]) {
+    const response = await page.goto(path);
+    expect(response.status()).toBe(404);
+    await expect(page.getByRole("heading", { level: 1, name: "Page not found." })).toBeVisible();
+  }
+});
+
+test("starter stacks link to the tools they use", async ({ page }) => {
+  await page.goto("/stacks");
+  await page.getByRole("link", { name: "View stack for Next.js full-stack app" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Next.js full-stack app" })).toBeVisible();
+  await page.getByRole("link", { name: "Details and alternatives for PostgreSQL" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "PostgreSQL" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Used in starter stacks" })).toBeVisible();
+});

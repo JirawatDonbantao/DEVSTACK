@@ -1,4 +1,4 @@
-import type { RecommendationAnswers, RecommendationResult, ScoreKey, Technology, TechnologyCategory } from "@/types/domain";
+import type { RecommendationAnswers, LegacyRecommendationResult, ScoreKey, Technology, TechnologyCategory } from "@/types/domain";
 
 const profiles: Record<RecommendationAnswers["projectType"], { roles: TechnologyCategory[]; metrics: ScoreKey[]; useCases: string[] }> = {
   portfolio: { roles: ["language", "fullstack", "ui", "hosting"], metrics: ["beginnerFriendly", "seo", "developmentSpeed", "costEfficiency"], useCases: ["Portfolio"] },
@@ -24,7 +24,7 @@ function scoreTechnology(technology: Technology, answers: RecommendationAnswers,
   return Math.round(Math.max(0, Math.min(100, score)));
 }
 
-export function recommendStacks(catalog: Technology[], answers: RecommendationAnswers): RecommendationResult[] {
+export function recommendStacks(catalog: Technology[], answers: RecommendationAnswers): LegacyRecommendationResult[] {
   const profile = profiles[answers.projectType];
   const rankedByRole = profile.roles.map((role) => catalog
     .filter((technology) => technology.category === role)

@@ -1,4 +1,5 @@
 import type { Difficulty, LearningPath, StackTemplate, Technology, TechnologyCategory, TechnologyScores } from "@/types/domain";
+import { technologyDetails } from "./technology-details";
 
 const baseScores: Record<Difficulty, TechnologyScores> = {
   beginner: { beginnerFriendly: 5, performance: 3, scalability: 3, seo: 3, realtime: 2, developmentSpeed: 5, ecosystem: 4, costEfficiency: 5 },
@@ -9,6 +10,10 @@ const baseScores: Record<Difficulty, TechnologyScores> = {
 type TechnologySpec = [string, string, TechnologyCategory, string, Difficulty, string[], string[], number, Partial<TechnologyScores>?];
 
 function createTechnology([slug, name, category, summary, difficulty, languages, useCases, popularity, scoreOverrides = {}]: TechnologySpec): Technology {
+  const detail = technologyDetails[slug];
+  if (!detail) throw new Error(`Missing technology details for ${slug}`);
+  // description/strengths/weaknesses below are legacy generated text kept for the DB contract tests.
+  // The public site reads lib/technologies.ts, which uses technology-details.ts and reviewed samples instead.
   return {
     id: slug,
     slug,
@@ -26,8 +31,8 @@ function createTechnology([slug, name, category, summary, difficulty, languages,
     worksWith: [],
     alternatives: [],
     tags: [...new Set([category, ...languages.map((language) => language.toLowerCase()), ...useCases.map((useCase) => useCase.toLowerCase())])],
-    website: `https://${slug}.org`,
-    documentation: `https://${slug}.org/docs`,
+    website: detail.website,
+    documentation: detail.documentation,
     popularity,
     license: "Open source / service-specific",
     scores: { ...baseScores[difficulty], ...scoreOverrides },

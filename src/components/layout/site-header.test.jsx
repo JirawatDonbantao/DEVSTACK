@@ -3,16 +3,24 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { SiteHeader } from "@/components/layout/site-header";
 
-vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
-vi.mock("next-themes", () => ({ useTheme: () => ({ theme: "light", setTheme: vi.fn() }) }));
+vi.mock("next/navigation", () => ({ usePathname: () => "/technologies/react" }));
+vi.mock("next-themes", () => ({ useTheme: () => ({ resolvedTheme: "light", setTheme: vi.fn() }) }));
 
 describe("SiteHeader", () => {
-  it("provides primary navigation and an accessible mobile menu", async () => {
+  it("links only to v1 features and marks the current section", () => {
     render(<SiteHeader />);
-    expect(screen.getByRole("navigation", { name: "Primary navigation" })).toBeInTheDocument();
+    const nav = screen.getByRole("navigation", { name: "Primary navigation" });
+    const labels = [...nav.querySelectorAll("a")].map((link) => link.textContent);
+    expect(labels).toEqual(["Explore", "Stacks", "Compare"]);
+    expect(screen.getAllByRole("link", { name: "Explore" })[0]).toHaveAttribute("aria-current", "page");
+    expect(screen.queryByRole("link", { name: /find my stack|favorites|learn/i })).not.toBeInTheDocument();
+  });
 
+  it("opens an accessible mobile menu", async () => {
+    render(<SiteHeader />);
     await userEvent.click(screen.getByRole("button", { name: "Open navigation menu" }));
-    expect(screen.getByRole("dialog", { name: "Navigation menu" })).toBeInTheDocument();
-    expect(screen.getAllByRole("link", { name: "Explore" }).length).toBeGreaterThan(0);
+    const dialog = screen.getByRole("dialog", { name: "Navigation menu" });
+    expect(dialog).toBeInTheDocument();
+    expect(dialog.querySelectorAll("a")).toHaveLength(3);
   });
 });

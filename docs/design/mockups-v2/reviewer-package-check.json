@@ -1,0 +1,12 @@
+{
+  "date": "2026-10-19",
+  "mainPageFamilies": 14,
+  "primaryImages": 28,
+  "supportingImages": 19,
+  "totalImages": 47,
+  "missing": [],
+  "dimensionIssues": [],
+  "textBoundsIssues": [],
+  "pdfPages": 48,
+  "scope": "Static image packaging only, no app/runtime or independent reviewer pass."
+}

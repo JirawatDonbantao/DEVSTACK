@@ -1,48 +1,93 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, Boxes, Braces, GitCompareArrows, Route, Search, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { learningPaths, stackTemplates, technologies } from "@/data/catalog";
+import { comparisonPresets, technologies } from "@/data/catalog";
+import { getExploreRole, technologiesInRole } from "@/lib/explore-roles";
 
-const questions = [
-  ["I know what I want to build", "Get a stack recommendation with reasons."],
-  ["I know a tool by name", "Understand where it fits and what it trades off."],
-  ["I have a shortlist", "Compare options in the context of your project."],
+// The four parts most web projects need, top to bottom in the order a request travels.
+const appParts = [
+  { roleId: "frontend", job: "What people see and click in the browser.", exampleSlugs: ["react", "vue", "svelte"] },
+  { roleId: "backend", job: "Handles requests, rules and business logic.", exampleSlugs: ["nodejs", "fastapi", "springboot"] },
+  { roleId: "data", job: "Stores data and lets your code query it.", exampleSlugs: ["postgresql", "mongodb", "prisma"] },
+  { roleId: "deployment", job: "Puts the app online for other people.", exampleSlugs: ["vercel", "netlify", "docker"] },
+].map((part) => {
+  const tools = technologiesInRole(technologies, part.roleId);
+  // Only show example names that exist in this role, so a renamed slug can't print a wrong label.
+  const examples = part.exampleSlugs.map((slug) => tools.find((tool) => tool.slug === slug)?.name).filter(Boolean);
+  return { ...part, label: getExploreRole(part.roleId).label, count: tools.length, examples };
+});
+
+const steps = [
+  ["Explore by job", "Browse tools by the part of the app they handle."],
+  ["Compare side by side", "Put two or three options next to each other."],
+  ["Start from a stack", "See common combinations and why they fit together."],
 ];
+
+function AppPartsDiagram() {
+  return (
+    <aside aria-labelledby="parts-heading" className="rounded-[var(--radius)] border border-border bg-surface p-5 sm:p-6">
+      <h2 id="parts-heading" className="text-base font-semibold">How a web app fits together</h2>
+      <ol className="mt-4 grid">
+        {appParts.map((part, index) => (
+          <li key={part.roleId}>
+            {index > 0 ? <ArrowDown className="mx-auto my-1 size-4 text-role" aria-hidden="true" /> : null}
+            <Link href={`/technologies?role=${part.roleId}`}
+              className="group grid gap-0.5 rounded-lg border border-border bg-surface-raised px-4 py-3 transition-colors hover:border-primary focus-visible:border-primary">
+              <span className="flex items-center justify-between gap-3">
+                <span className="font-semibold">{part.label}</span>
+                <span className="inline-flex items-center gap-1 text-xs font-medium text-primary">{part.count} tools<ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" /></span>
+              </span>
+              <span className="text-sm text-muted-foreground">{part.job}</span>
+              <span className="text-xs text-role">e.g. {part.examples.join(", ")}</span>
+            </Link>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-4 text-xs leading-5 text-muted-foreground">A conceptual flow. The tools and setup depend on your project.</p>
+    </aside>
+  );
+}
 
 export default function Home() {
   return (
-    <div>
-      <section className="border-b border-border">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:px-8 lg:py-24">
-          <div className="self-center">
-            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-primary"><Braces className="size-4" aria-hidden="true" />A decision system for developers</p>
-            <h1 className="mt-5 max-w-3xl text-4xl font-semibold leading-[1.05] tracking-[-0.045em] sm:text-5xl lg:text-6xl">Choose tools with reasons, not hype.</h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">DEVSTACK connects technologies, trade-offs, compatible combinations, and learning paths—so your next project starts with a decision you can explain.</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row"><Button asChild size="lg"><Link href="/recommend"><Sparkles className="size-4" aria-hidden="true" />Find my stack</Link></Button><Button asChild size="lg" variant="secondary"><Link href="/technologies"><Search className="size-4" aria-hidden="true" />Explore technologies</Link></Button></div>
+    <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+      <section className="grid gap-10 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-20">
+        <div>
+          <h1 className="text-4xl font-bold leading-[1.1] tracking-[-0.03em] sm:text-6xl">Choose your project’s tools.</h1>
+          <p className="mt-5 max-w-xl text-lg leading-8 text-muted-foreground">Know what each tool does. Understand its strengths and trade-offs before you commit.</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <Button asChild size="lg" className="h-12 px-7"><Link href="/technologies">Explore tools</Link></Button>
+            <Button asChild size="lg" variant="ghost" className="h-12 text-primary hover:text-primary"><Link href="/stacks">Browse starter stacks<ArrowRight className="size-4" aria-hidden="true" /></Link></Button>
           </div>
-          <aside className="rounded-[var(--radius)] border border-border bg-surface p-5 shadow-sm sm:p-7" aria-label="Questions DEVSTACK can answer">
-            <div className="flex items-center justify-between border-b border-border pb-4"><div><p className="text-sm font-semibold">Start from what you know</p><p className="mt-1 text-xs text-muted-foreground">There is no wrong entry point.</p></div><span className="flex size-9 items-center justify-center rounded-lg bg-accent text-accent-foreground"><Route className="size-4" aria-hidden="true" /></span></div>
-            <div className="divide-y divide-border">{questions.map(([title, text], index) => <div key={title} className="grid grid-cols-[2rem_1fr] gap-3 py-5"><span className="font-mono text-xs font-semibold text-primary">0{index + 1}</span><div><h2 className="text-sm font-semibold">{title}</h2><p className="mt-1 text-sm leading-6 text-muted-foreground">{text}</p></div></div>)}</div>
-          </aside>
         </div>
+        <AppPartsDiagram />
       </section>
 
-      <section className="border-b border-border bg-surface" aria-label="DEVSTACK catalog summary">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y divide-border px-4 sm:px-6 md:grid-cols-4 md:divide-y-0 lg:px-8">
-          {[[technologies.length, "Technologies"], [stackTemplates.length, "Stack templates"], [learningPaths.length, "Learning paths"], ["3", "Decision tools"]].map(([value, label]) => <div key={label} className="px-4 py-6 text-center"><p className="text-2xl font-semibold tracking-tight">{value}</p><p className="mt-1 text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground">{label}</p></div>)}
-        </div>
+      <section aria-labelledby="steps-heading" className="border-t border-border py-12">
+        <h2 id="steps-heading" className="text-2xl font-semibold tracking-[-0.02em]">Understand before you choose</h2>
+        <ol className="mt-6 grid gap-6 md:grid-cols-3">
+          {steps.map(([title, text], index) => (
+            <li key={title} className="grid grid-cols-[2.25rem_1fr] gap-3">
+              <span className="flex size-8 items-center justify-center rounded-full bg-surface-raised font-mono text-xs text-muted-foreground">{String(index + 1).padStart(2, "0")}</span>
+              <div><h3 className="font-semibold">{title}</h3><p className="mt-1 text-sm leading-6 text-muted-foreground">{text}</p></div>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-        <div className="max-w-2xl"><p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">One connected workflow</p><h2 className="mt-3 text-3xl font-semibold tracking-[-0.035em]">Move from confusion to a practical starting point.</h2><p className="mt-3 leading-7 text-muted-foreground">Each tool answers a different question, but they share the same catalog and decision logic.</p></div>
-        <div className="mt-10 grid gap-px overflow-hidden rounded-[var(--radius)] border border-border bg-border md:grid-cols-3">
-          {[
-            { href: "/technologies", icon: Boxes, title: "Discover", text: "See what exists and learn the role each tool plays." },
-            { href: "/compare", icon: GitCompareArrows, title: "Compare", text: "Evaluate trade-offs without pretending one tool wins everywhere." },
-            { href: "/builder", icon: Route, title: "Build", text: "Assemble a stack and identify combinations that need attention." },
-          ].map(({ href, icon: Icon, title, text }) => <Link key={href} href={href} className="group bg-surface p-6 transition-colors hover:bg-surface-raised"><Icon className="size-5 text-primary" aria-hidden="true" /><h3 className="mt-8 text-lg font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{text}</p><span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">Open tool<ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></span></Link>)}
-        </div>
-        <div className="mt-8 flex items-center gap-3 rounded-[var(--radius)] border border-border bg-muted px-5 py-4"><BookOpen className="size-5 shrink-0 text-primary" aria-hidden="true" /><p className="text-sm text-muted-foreground"><span className="font-semibold text-foreground">Decided what to use?</span> Follow a structured learning path instead of collecting disconnected tutorials.</p><Link href="/learning-paths" className="ml-auto hidden shrink-0 text-sm font-semibold text-primary sm:inline-flex">View paths</Link></div>
+      <section aria-labelledby="compare-heading" className="border-t border-border py-12">
+        <h2 id="compare-heading" className="text-2xl font-semibold tracking-[-0.02em]">Popular comparisons</h2>
+        <p className="mt-2 text-sm text-muted-foreground">Common choices people get stuck on.</p>
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {comparisonPresets.map((preset) => (
+            <li key={preset.slug}>
+              <Link href={`/compare?items=${preset.items.join(",")}`}
+                className="group flex min-h-14 items-center justify-between gap-3 rounded-[var(--radius)] border border-border bg-surface px-4 py-3 font-medium transition-colors hover:border-primary">
+                {preset.name}<ArrowRight className="size-4 shrink-0 text-primary transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   );
