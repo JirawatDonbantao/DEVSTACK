@@ -4,12 +4,12 @@ const connectedRoutes = [
   ["/", "Choose your project’s tools."],
   ["/about", "Decisions before dependencies"],
   ["/builder", "Stack builder isn’t available yet."],
-  ["/compare", "Compare technologies"],
+  ["/compare", "Compare tools"],
   ["/favorites", "Saved items isn’t available yet."],
   ["/learning-paths", "Learning paths isn’t available yet."],
   ["/recommend", "Stack recommendations isn’t available yet."],
-  ["/stacks", "Stack templates"],
-  ["/technologies", "Explore technologies"],
+  ["/stacks", "Start with an example"],
+  ["/technologies", "Find the right tool"],
 ];
 
 test("an unknown route exposes the page heading and a way home", async ({ page }) => {
@@ -45,7 +45,7 @@ test("the shared shell leads from Home to Explore", async ({ page }) => {
 
   await expect(page).toHaveURL(/\/technologies$/);
   await expect(
-    page.getByRole("heading", { level: 1, name: "Explore technologies" }),
+    page.getByRole("heading", { level: 1, name: "Find the right tool" }),
   ).toBeVisible();
 });
 
