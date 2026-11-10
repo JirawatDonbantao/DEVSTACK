@@ -1,0 +1,237 @@
+[
+  {
+    "id": "home-desktop-dark",
+    "png": "home-desktop-dark.png",
+    "pdfPage": 2
+  },
+  {
+    "id": "home-mobile-dark",
+    "png": "home-mobile-dark.png",
+    "pdfPage": 3
+  },
+  {
+    "id": "explore-desktop-dark",
+    "png": "explore-desktop-dark.png",
+    "pdfPage": 4
+  },
+  {
+    "id": "explore-mobile-dark",
+    "png": "explore-mobile-dark.png",
+    "pdfPage": 5
+  },
+  {
+    "id": "technology-detail-desktop-dark",
+    "png": "technology-detail-desktop-dark.png",
+    "pdfPage": 6
+  },
+  {
+    "id": "technology-detail-mobile-dark",
+    "png": "technology-detail-mobile-dark.png",
+    "pdfPage": 7
+  },
+  {
+    "id": "stack-examples-desktop-dark",
+    "png": "stack-examples-desktop-dark.png",
+    "pdfPage": 8
+  },
+  {
+    "id": "stack-examples-mobile-dark",
+    "png": "stack-examples-mobile-dark.png",
+    "pdfPage": 9
+  },
+  {
+    "id": "stack-detail-desktop-dark",
+    "png": "stack-detail-desktop-dark.png",
+    "pdfPage": 10
+  },
+  {
+    "id": "stack-detail-mobile-dark",
+    "png": "stack-detail-mobile-dark.png",
+    "pdfPage": 11
+  },
+  {
+    "id": "compare-desktop-dark",
+    "png": "compare-desktop-dark.png",
+    "pdfPage": 12
+  },
+  {
+    "id": "compare-mobile-dark",
+    "png": "compare-mobile-dark.png",
+    "pdfPage": 13
+  },
+  {
+    "id": "questions-desktop-dark",
+    "png": "questions-desktop-dark.png",
+    "pdfPage": 14
+  },
+  {
+    "id": "questions-mobile-dark",
+    "png": "questions-mobile-dark.png",
+    "pdfPage": 15
+  },
+  {
+    "id": "results-desktop-dark",
+    "png": "results-desktop-dark.png",
+    "pdfPage": 16
+  },
+  {
+    "id": "results-mobile-dark",
+    "png": "results-mobile-dark.png",
+    "pdfPage": 17
+  },
+  {
+    "id": "builder-desktop-dark",
+    "png": "builder-desktop-dark.png",
+    "pdfPage": 18
+  },
+  {
+    "id": "builder-mobile-dark",
+    "png": "builder-mobile-dark.png",
+    "pdfPage": 19
+  },
+  {
+    "id": "learning-paths-desktop-dark",
+    "png": "learning-paths-desktop-dark.png",
+    "pdfPage": 20
+  },
+  {
+    "id": "learning-paths-mobile-dark",
+    "png": "learning-paths-mobile-dark.png",
+    "pdfPage": 21
+  },
+  {
+    "id": "path-detail-desktop-dark",
+    "png": "path-detail-desktop-dark.png",
+    "pdfPage": 22
+  },
+  {
+    "id": "path-detail-mobile-dark",
+    "png": "path-detail-mobile-dark.png",
+    "pdfPage": 23
+  },
+  {
+    "id": "saved-desktop-dark",
+    "png": "saved-desktop-dark.png",
+    "pdfPage": 24
+  },
+  {
+    "id": "saved-mobile-dark",
+    "png": "saved-mobile-dark.png",
+    "pdfPage": 25
+  },
+  {
+    "id": "about-desktop-dark",
+    "png": "about-desktop-dark.png",
+    "pdfPage": 26
+  },
+  {
+    "id": "about-mobile-dark",
+    "png": "about-mobile-dark.png",
+    "pdfPage": 27
+  },
+  {
+    "id": "not-found-desktop-dark",
+    "png": "not-found-desktop-dark.png",
+    "pdfPage": 28
+  },
+  {
+    "id": "not-found-mobile-dark",
+    "png": "not-found-mobile-dark.png",
+    "pdfPage": 29
+  },
+  {
+    "id": "tool-row-desktop-dark",
+    "png": "tool-row-desktop-dark.png",
+    "pdfPage": 30
+  },
+  {
+    "id": "compare-three-desktop-dark",
+    "png": "compare-three-desktop-dark.png",
+    "pdfPage": 31
+  },
+  {
+    "id": "questions-step-2-desktop-dark",
+    "png": "questions-step-2-desktop-dark.png",
+    "pdfPage": 32
+  },
+  {
+    "id": "questions-step-3-desktop-dark",
+    "png": "questions-step-3-desktop-dark.png",
+    "pdfPage": 33
+  },
+  {
+    "id": "questions-step-4-desktop-dark",
+    "png": "questions-step-4-desktop-dark.png",
+    "pdfPage": 34
+  },
+  {
+    "id": "states-1-desktop-dark",
+    "png": "states-1-desktop-dark.png",
+    "pdfPage": 35
+  },
+  {
+    "id": "states-2-desktop-dark",
+    "png": "states-2-desktop-dark.png",
+    "pdfPage": 36
+  },
+  {
+    "id": "home-desktop-light",
+    "png": "home-desktop-light.png",
+    "pdfPage": 37
+  },
+  {
+    "id": "explore-desktop-light",
+    "png": "explore-desktop-light.png",
+    "pdfPage": 38
+  },
+  {
+    "id": "tool-row-mobile-dark",
+    "png": "tool-row-mobile-dark.png",
+    "pdfPage": 39
+  },
+  {
+    "id": "compare-three-mobile-dark",
+    "png": "compare-three-mobile-dark.png",
+    "pdfPage": 40
+  },
+  {
+    "id": "questions-step-2-mobile-dark",
+    "png": "questions-step-2-mobile-dark.png",
+    "pdfPage": 41
+  },
+  {
+    "id": "questions-step-3-mobile-dark",
+    "png": "questions-step-3-mobile-dark.png",
+    "pdfPage": 42
+  },
+  {
+    "id": "questions-step-4-mobile-dark",
+    "png": "questions-step-4-mobile-dark.png",
+    "pdfPage": 43
+  },
+  {
+    "id": "states-1-mobile-dark",
+    "png": "states-1-mobile-dark.png",
+    "pdfPage": 44
+  },
+  {
+    "id": "states-2-mobile-dark",
+    "png": "states-2-mobile-dark.png",
+    "pdfPage": 45
+  },
+  {
+    "id": "home-mobile-light",
+    "png": "home-mobile-light.png",
+    "pdfPage": 46
+  },
+  {
+    "id": "explore-mobile-light",
+    "png": "explore-mobile-light.png",
+    "pdfPage": 47
+  },
+  {
+    "id": "menu-mobile-dark",
+    "png": "menu-mobile-dark.png",
+    "pdfPage": 48
+  }
+]

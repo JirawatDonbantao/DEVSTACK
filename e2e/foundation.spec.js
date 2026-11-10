@@ -12,6 +12,13 @@ const connectedRoutes = [
   ["/technologies", "Explore technologies"],
 ];
 
+test("an unknown route exposes the page heading and a way home", async ({ page }) => {
+  await page.goto("/unknown-foundation-route");
+  await expect(page.getByRole("heading", { level: 1, name: "This page is not in the stack" })).toBeVisible();
+  await page.getByRole("link", { name: "Return home" }).click();
+  await expect(page).toHaveURL(/\/$/);
+});
+
 test("the shared shell leads from Home to Explore", async ({ page }) => {
   await page.goto("/");
 

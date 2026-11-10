@@ -1,0 +1,1632 @@
+{
+  "id": "c1edd751-5cfc-441c-a606-d43de719c75b",
+  "prevId": "47760df7-9a11-43f5-83de-19ea8c947362",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.categories": {
+      "name": "categories",
+      "schema": "",
+      "columns": {
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sort_order": {
+          "name": "sort_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "categories_shape_ck": {
+          "name": "categories_shape_ck",
+          "value": "\"categories\".\"slug\" in ('language', 'frontend', 'fullstack', 'backend', 'database', 'orm', 'ui', 'testing', 'tooling', 'devops', 'hosting', 'cloud', 'version-control', 'api-tool') and char_length(btrim(\"categories\".\"name\")) > 0 and char_length(\"categories\".\"name\") <= 2000"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.comparison_preset_items": {
+      "name": "comparison_preset_items",
+      "schema": "",
+      "columns": {
+        "comparison_slug": {
+          "name": "comparison_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "technology_slug": {
+          "name": "technology_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "content_version": {
+          "name": "content_version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        }
+      },
+      "indexes": {
+        "comparison_items_position_uq": {
+          "name": "comparison_items_position_uq",
+          "columns": [
+            {
+              "expression": "comparison_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "position",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"comparison_preset_items\".\"content_version\" = 1",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "comparison_items_technology_idx": {
+          "name": "comparison_items_technology_idx",
+          "columns": [
+            {
+              "expression": "technology_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "content_version",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "comparison_items_parent_version_fk": {
+          "name": "comparison_items_parent_version_fk",
+          "tableFrom": "comparison_preset_items",
+          "tableTo": "comparison_presets",
+          "columnsFrom": [
+            "comparison_slug",
+            "content_version"
+          ],
+          "columnsTo": [
+            "slug",
+            "content_version"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "comparison_items_technology_version_fk": {
+          "name": "comparison_items_technology_version_fk",
+          "tableFrom": "comparison_preset_items",
+          "tableTo": "technologies",
+          "columnsFrom": [
+            "technology_slug",
+            "content_version"
+          ],
+          "columnsTo": [
+            "slug",
+            "content_version"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "comparison_preset_items_comparison_slug_technology_slug_pk": {
+          "name": "comparison_preset_items_comparison_slug_technology_slug_pk",
+          "columns": [
+            "comparison_slug",
+            "technology_slug"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "comparison_items_version_ck": {
+          "name": "comparison_items_version_ck",
+          "value": "\"comparison_preset_items\".\"content_version\" in (0, 1)"
+        },
+        "comparison_items_reviewed_ck": {
+          "name": "comparison_items_reviewed_ck",
+          "value": "coalesce(\"comparison_preset_items\".\"content_version\" = 0 or (\"comparison_preset_items\".\"position\" >= 0), false)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.comparison_presets": {
+      "name": "comparison_presets",
+      "schema": "",
+      "columns": {
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "scope": {
+          "name": "scope",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "rationale": {
+          "name": "rationale",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "content_version": {
+          "name": "content_version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "review_status": {
+          "name": "review_status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "reviewed_on": {
+          "name": "reviewed_on",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "published": {
+          "name": "published",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        }
+      },
+      "indexes": {
+        "comparison_presets_public_lookup_idx": {
+          "name": "comparison_presets_public_lookup_idx",
+          "columns": [
+            {
+              "expression": "content_version",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "published",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "name",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "comparison_presets_slug_version_uq": {
+          "name": "comparison_presets_slug_version_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "slug",
+            "content_version"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "comparison_presets_version_ck": {
+          "name": "comparison_presets_version_ck",
+          "value": "\"comparison_presets\".\"content_version\" in (0, 1)"
+        },
+        "comparison_presets_publication_ck": {
+          "name": "comparison_presets_publication_ck",
+          "value": "coalesce(\n    (not \"comparison_presets\".\"published\" or \"comparison_presets\".\"content_version\" = 1) and\n    (\"comparison_presets\".\"content_version\" = 0 or (\"comparison_presets\".\"review_status\" = 'source-reviewed' and \"comparison_presets\".\"reviewed_on\" ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' and (\"comparison_presets\".\"slug\" ~ '^[a-z0-9]+(-[a-z0-9]+)*$' and char_length(\"comparison_presets\".\"slug\") <= 64 and char_length(btrim(\"comparison_presets\".\"name\")) > 0 and char_length(\"comparison_presets\".\"name\") <= 2000 and char_length(btrim(\"comparison_presets\".\"scope\")) > 0 and char_length(\"comparison_presets\".\"scope\") <= 2000 and char_length(btrim(\"comparison_presets\".\"rationale\")) > 0 and char_length(\"comparison_presets\".\"rationale\") <= 2000))), false)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.compatibility_rules": {
+      "name": "compatibility_rules",
+      "schema": "",
+      "columns": {
+        "left_slug": {
+          "name": "left_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "right_slug": {
+          "name": "right_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "note": {
+          "name": "note",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "critical": {
+          "name": "critical",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "basis": {
+          "name": "basis",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "checked_on": {
+          "name": "checked_on",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "scope": {
+          "name": "scope",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "conditions": {
+          "name": "conditions",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "evidence_refs": {
+          "name": "evidence_refs",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "content_version": {
+          "name": "content_version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        }
+      },
+      "indexes": {
+        "compatibility_id_uq": {
+          "name": "compatibility_id_uq",
+          "columns": [
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"compatibility_rules\".\"content_version\" = 1",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "compatibility_pair_uq": {
+          "name": "compatibility_pair_uq",
+          "columns": [
+            {
+              "expression": "least(\"left_slug\", \"right_slug\")",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "greatest(\"left_slug\", \"right_slug\")",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"compatibility_rules\".\"content_version\" = 1",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "compatibility_right_idx": {
+          "name": "compatibility_right_idx",
+          "columns": [
+            {
+              "expression": "right_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "content_version",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "compatibility_left_version_fk": {
+          "name": "compatibility_left_version_fk",
+          "tableFrom": "compatibility_rules",
+          "tableTo": "technologies",
+          "columnsFrom": [
+            "left_slug",
+            "content_version"
+          ],
+          "columnsTo": [
+            "slug",
+            "content_version"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "compatibility_right_version_fk": {
+          "name": "compatibility_right_version_fk",
+          "tableFrom": "compatibility_rules",
+          "tableTo": "technologies",
+          "columnsFrom": [
+            "right_slug",
+            "content_version"
+          ],
+          "columnsTo": [
+            "slug",
+            "content_version"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "compatibility_rules_left_slug_right_slug_pk": {
+          "name": "compatibility_rules_left_slug_right_slug_pk",
+          "columns": [
+            "left_slug",
+            "right_slug"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "compatibility_version_ck": {
+          "name": "compatibility_version_ck",
+          "value": "\"compatibility_rules\".\"content_version\" in (0, 1)"
+        },
+        "compatibility_reviewed_ck": {
+          "name": "compatibility_reviewed_ck",
+          "value": "coalesce(\"compatibility_rules\".\"content_version\" = 0 or (\"compatibility_rules\".\"id\" ~ '^[a-z0-9]+(-[a-z0-9]+)*$' and char_length(\"compatibility_rules\".\"id\") <= 64 and \"compatibility_rules\".\"left_slug\" <> \"compatibility_rules\".\"right_slug\"\n    and \"compatibility_rules\".\"status\" in ('compatible', 'needs-configuration', 'incompatible', 'unknown') and \"compatibility_rules\".\"critical\" is not null and char_length(btrim(\"compatibility_rules\".\"note\")) > 0 and char_length(\"compatibility_rules\".\"note\") <= 2000\n    and \"compatibility_rules\".\"basis\" in ('documented', 'inferred', 'unresolved')\n    and (\"compatibility_rules\".\"status\" = 'unknown') = (\"compatibility_rules\".\"basis\" = 'unresolved')\n    and \"compatibility_rules\".\"checked_on\" ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' and char_length(btrim(\"compatibility_rules\".\"scope\")) > 0 and char_length(\"compatibility_rules\".\"scope\") <= 2000 and case when jsonb_typeof(\"compatibility_rules\".\"conditions\") = 'array' then jsonb_array_length(\"compatibility_rules\".\"conditions\") between 1 and 32 else false end and case when jsonb_typeof(\"compatibility_rules\".\"evidence_refs\") = 'array' then jsonb_array_length(\"compatibility_rules\".\"evidence_refs\") between 1 and 32 else false end), false)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.content_sources": {
+      "name": "content_sources",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "url": {
+          "name": "url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "publisher": {
+          "name": "publisher",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "checked_on": {
+          "name": "checked_on",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "scope": {
+          "name": "scope",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "supports": {
+          "name": "supports",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subjects": {
+          "name": "subjects",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "content_sources_shape_ck": {
+          "name": "content_sources_shape_ck",
+          "value": "coalesce(\"content_sources\".\"id\" ~ '^[a-z0-9]+(-[a-z0-9]+)*$' and char_length(\"content_sources\".\"id\") <= 64 and char_length(btrim(\"content_sources\".\"title\")) > 0 and char_length(\"content_sources\".\"title\") <= 2000 and char_length(btrim(\"content_sources\".\"url\")) > 0 and char_length(\"content_sources\".\"url\") <= 2048\n    and char_length(btrim(\"content_sources\".\"publisher\")) > 0 and char_length(\"content_sources\".\"publisher\") <= 2000 and \"content_sources\".\"checked_on\" ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' and char_length(btrim(\"content_sources\".\"scope\")) > 0 and char_length(\"content_sources\".\"scope\") <= 2000\n    and char_length(btrim(\"content_sources\".\"supports\")) > 0 and char_length(\"content_sources\".\"supports\") <= 2000 and case when jsonb_typeof(\"content_sources\".\"subjects\") = 'array' then jsonb_array_length(\"content_sources\".\"subjects\") between 1 and 32 else false end, false)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.learning_paths": {
+      "name": "learning_paths",
+      "schema": "",
+      "columns": {
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "difficulty": {
+          "name": "difficulty",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "outcome": {
+          "name": "outcome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "estimated_hours": {
+          "name": "estimated_hours",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "prerequisites": {
+          "name": "prerequisites",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "outcomes": {
+          "name": "outcomes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "estimated_hours_range": {
+          "name": "estimated_hours_range",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "related_technology_slugs": {
+          "name": "related_technology_slugs",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "related_stack_slugs": {
+          "name": "related_stack_slugs",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "content_version": {
+          "name": "content_version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "review_status": {
+          "name": "review_status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "reviewed_on": {
+          "name": "reviewed_on",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "published": {
+          "name": "published",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        }
+      },
+      "indexes": {
+        "learning_paths_public_lookup_idx": {
+          "name": "learning_paths_public_lookup_idx",
+          "columns": [
+            {
+              "expression": "content_version",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "published",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "title",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "learning_paths_slug_version_uq": {
+          "name": "learning_paths_slug_version_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "slug",
+            "content_version"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "learning_paths_version_ck": {
+          "name": "learning_paths_version_ck",
+          "value": "\"learning_paths\".\"content_version\" in (0, 1)"
+        },
+        "learning_paths_publication_ck": {
+          "name": "learning_paths_publication_ck",
+          "value": "coalesce(\n    (not \"learning_paths\".\"published\" or \"learning_paths\".\"content_version\" = 1) and\n    (\"learning_paths\".\"content_version\" = 0 or (\"learning_paths\".\"review_status\" = 'source-reviewed' and \"learning_paths\".\"reviewed_on\" ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' and (\"learning_paths\".\"slug\" ~ '^[a-z0-9]+(-[a-z0-9]+)*$' and char_length(\"learning_paths\".\"slug\") <= 64 and char_length(btrim(\"learning_paths\".\"title\")) > 0 and char_length(\"learning_paths\".\"title\") <= 2000 and char_length(btrim(\"learning_paths\".\"description\")) > 0 and char_length(\"learning_paths\".\"description\") <= 2000\n    and \"learning_paths\".\"difficulty\" in ('beginner', 'intermediate', 'advanced') and case when jsonb_typeof(\"learning_paths\".\"prerequisites\") = 'array' then jsonb_array_length(\"learning_paths\".\"prerequisites\") between 1 and 32 else false end and case when jsonb_typeof(\"learning_paths\".\"outcomes\") = 'array' then jsonb_array_length(\"learning_paths\".\"outcomes\") between 1 and 32 else false end\n    and case when jsonb_typeof(\"learning_paths\".\"related_technology_slugs\") = 'array' then jsonb_array_length(\"learning_paths\".\"related_technology_slugs\") between 1 and 32 else false end and case when jsonb_typeof(\"learning_paths\".\"related_stack_slugs\") = 'array' then jsonb_array_length(\"learning_paths\".\"related_stack_slugs\") between 1 and 32 else false end\n    and jsonb_typeof(\"learning_paths\".\"estimated_hours_range\") = 'object' and \"learning_paths\".\"estimated_hours_range\"->>'basis' = 'editorial-estimate'\n    and case when jsonb_typeof(\"learning_paths\".\"estimated_hours_range\"->'minimum') = 'number' and jsonb_typeof(\"learning_paths\".\"estimated_hours_range\"->'maximum') = 'number' then\n      (\"learning_paths\".\"estimated_hours_range\"->>'minimum')::numeric > 0 and\n      (\"learning_paths\".\"estimated_hours_range\"->>'maximum')::numeric >= (\"learning_paths\".\"estimated_hours_range\"->>'minimum')::numeric\n    else false end))), false)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.learning_path_steps": {
+      "name": "learning_path_steps",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "path_slug": {
+          "name": "path_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "technology_slug": {
+          "name": "technology_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "step_key": {
+          "name": "step_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "objective": {
+          "name": "objective",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "exercise": {
+          "name": "exercise",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "technology_slugs": {
+          "name": "technology_slugs",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "evidence_refs": {
+          "name": "evidence_refs",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "content_version": {
+          "name": "content_version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        }
+      },
+      "indexes": {
+        "learning_steps_path_idx": {
+          "name": "learning_steps_path_idx",
+          "columns": [
+            {
+              "expression": "path_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "learning_steps_key_uq": {
+          "name": "learning_steps_key_uq",
+          "columns": [
+            {
+              "expression": "path_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "step_key",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"learning_path_steps\".\"content_version\" = 1",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "learning_steps_position_uq": {
+          "name": "learning_steps_position_uq",
+          "columns": [
+            {
+              "expression": "path_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "position",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"learning_path_steps\".\"content_version\" = 1",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "learning_path_steps_technology_slug_technologies_slug_fk": {
+          "name": "learning_path_steps_technology_slug_technologies_slug_fk",
+          "tableFrom": "learning_path_steps",
+          "tableTo": "technologies",
+          "columnsFrom": [
+            "technology_slug"
+          ],
+          "columnsTo": [
+            "slug"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "learning_steps_parent_version_fk": {
+          "name": "learning_steps_parent_version_fk",
+          "tableFrom": "learning_path_steps",
+          "tableTo": "learning_paths",
+          "columnsFrom": [
+            "path_slug",
+            "content_version"
+          ],
+          "columnsTo": [
+            "slug",
+            "content_version"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "learning_steps_version_ck": {
+          "name": "learning_steps_version_ck",
+          "value": "\"learning_path_steps\".\"content_version\" in (0, 1)"
+        },
+        "learning_steps_reviewed_ck": {
+          "name": "learning_steps_reviewed_ck",
+          "value": "coalesce(\"learning_path_steps\".\"content_version\" = 0 or (\"learning_path_steps\".\"step_key\" ~ '^[a-z0-9]+(-[a-z0-9]+)*$' and char_length(\"learning_path_steps\".\"step_key\") <= 64\n    and left(\"learning_path_steps\".\"step_key\", char_length(\"learning_path_steps\".\"path_slug\") + 1) = \"learning_path_steps\".\"path_slug\" || '-'\n    and \"learning_path_steps\".\"position\" >= 0 and char_length(btrim(\"learning_path_steps\".\"title\")) > 0 and char_length(\"learning_path_steps\".\"title\") <= 2000 and char_length(btrim(\"learning_path_steps\".\"objective\")) > 0 and char_length(\"learning_path_steps\".\"objective\") <= 2000 and char_length(btrim(\"learning_path_steps\".\"exercise\")) > 0 and char_length(\"learning_path_steps\".\"exercise\") <= 2000\n    and case when jsonb_typeof(\"learning_path_steps\".\"technology_slugs\") = 'array' then jsonb_array_length(\"learning_path_steps\".\"technology_slugs\") between 1 and 2 else false end and case when jsonb_typeof(\"learning_path_steps\".\"evidence_refs\") = 'array' then jsonb_array_length(\"learning_path_steps\".\"evidence_refs\") between 1 and 32 else false end), false)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.stack_template_items": {
+      "name": "stack_template_items",
+      "schema": "",
+      "columns": {
+        "stack_slug": {
+          "name": "stack_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "technology_slug": {
+          "name": "technology_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "role": {
+          "name": "role",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "content_version": {
+          "name": "content_version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        }
+      },
+      "indexes": {
+        "stack_items_technology_uq": {
+          "name": "stack_items_technology_uq",
+          "columns": [
+            {
+              "expression": "stack_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "technology_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"stack_template_items\".\"content_version\" = 1",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "stack_items_position_uq": {
+          "name": "stack_items_position_uq",
+          "columns": [
+            {
+              "expression": "stack_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "position",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"stack_template_items\".\"content_version\" = 1",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "stack_items_technology_idx": {
+          "name": "stack_items_technology_idx",
+          "columns": [
+            {
+              "expression": "technology_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "content_version",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "stack_items_parent_version_fk": {
+          "name": "stack_items_parent_version_fk",
+          "tableFrom": "stack_template_items",
+          "tableTo": "stack_templates",
+          "columnsFrom": [
+            "stack_slug",
+            "content_version"
+          ],
+          "columnsTo": [
+            "slug",
+            "content_version"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "stack_items_technology_version_fk": {
+          "name": "stack_items_technology_version_fk",
+          "tableFrom": "stack_template_items",
+          "tableTo": "technologies",
+          "columnsFrom": [
+            "technology_slug",
+            "content_version"
+          ],
+          "columnsTo": [
+            "slug",
+            "content_version"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "stack_template_items_stack_slug_role_pk": {
+          "name": "stack_template_items_stack_slug_role_pk",
+          "columns": [
+            "stack_slug",
+            "role"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "stack_items_version_ck": {
+          "name": "stack_items_version_ck",
+          "value": "\"stack_template_items\".\"content_version\" in (0, 1)"
+        },
+        "stack_items_reviewed_ck": {
+          "name": "stack_items_reviewed_ck",
+          "value": "coalesce(\"stack_template_items\".\"content_version\" = 0 or (\"stack_template_items\".\"role\" in ('language', 'frontend', 'backend', 'database', 'orm', 'ui', 'testing', 'deployment') and \"stack_template_items\".\"position\" >= 0), false)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.stack_templates": {
+      "name": "stack_templates",
+      "schema": "",
+      "columns": {
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "difficulty": {
+          "name": "difficulty",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "suitable_for": {
+          "name": "suitable_for",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "pros": {
+          "name": "pros",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cons": {
+          "name": "cons",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "rationale": {
+          "name": "rationale",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "required_roles": {
+          "name": "required_roles",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "architecture": {
+          "name": "architecture",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "compatibility_refs": {
+          "name": "compatibility_refs",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tradeoffs": {
+          "name": "tradeoffs",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "related_path_slugs": {
+          "name": "related_path_slugs",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "content_version": {
+          "name": "content_version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "review_status": {
+          "name": "review_status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "reviewed_on": {
+          "name": "reviewed_on",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "published": {
+          "name": "published",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        }
+      },
+      "indexes": {
+        "stack_templates_public_lookup_idx": {
+          "name": "stack_templates_public_lookup_idx",
+          "columns": [
+            {
+              "expression": "content_version",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "published",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "name",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "stack_templates_slug_version_uq": {
+          "name": "stack_templates_slug_version_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "slug",
+            "content_version"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "stack_templates_version_ck": {
+          "name": "stack_templates_version_ck",
+          "value": "\"stack_templates\".\"content_version\" in (0, 1)"
+        },
+        "stack_templates_publication_ck": {
+          "name": "stack_templates_publication_ck",
+          "value": "coalesce(\n    (not \"stack_templates\".\"published\" or \"stack_templates\".\"content_version\" = 1) and\n    (\"stack_templates\".\"content_version\" = 0 or (\"stack_templates\".\"review_status\" = 'source-reviewed' and \"stack_templates\".\"reviewed_on\" ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' and (\"stack_templates\".\"slug\" ~ '^[a-z0-9]+(-[a-z0-9]+)*$' and char_length(\"stack_templates\".\"slug\") <= 64 and char_length(btrim(\"stack_templates\".\"name\")) > 0 and char_length(\"stack_templates\".\"name\") <= 2000 and char_length(btrim(\"stack_templates\".\"description\")) > 0 and char_length(\"stack_templates\".\"description\") <= 2000\n    and char_length(btrim(\"stack_templates\".\"rationale\")) > 0 and char_length(\"stack_templates\".\"rationale\") <= 2000 and case when jsonb_typeof(\"stack_templates\".\"required_roles\") = 'array' then jsonb_array_length(\"stack_templates\".\"required_roles\") between 1 and 8 else false end and \"stack_templates\".\"required_roles\" <@ '[\"language\",\"frontend\",\"backend\",\"database\",\"orm\",\"ui\",\"testing\",\"deployment\"]'::jsonb\n    and jsonb_typeof(\"stack_templates\".\"architecture\") = 'object'\n    and \"stack_templates\".\"architecture\"->>'kind' in ('integrated', 'separate-backend', 'api', 'partial')\n    and \"stack_templates\".\"architecture\"->>'languageRole' in ('frontend', 'backend')\n    and char_length(btrim(\"stack_templates\".\"architecture\"->>'explanation')) > 0 and char_length(\"stack_templates\".\"architecture\"->>'explanation') <= 2000\n    and case when jsonb_typeof(\"stack_templates\".\"compatibility_refs\") = 'array' then jsonb_array_length(\"stack_templates\".\"compatibility_refs\") between 1 and 32 else false end and case when jsonb_typeof(\"stack_templates\".\"tradeoffs\") = 'array' then jsonb_array_length(\"stack_templates\".\"tradeoffs\") between 1 and 32 else false end and case when jsonb_typeof(\"stack_templates\".\"related_path_slugs\") = 'array' then jsonb_array_length(\"stack_templates\".\"related_path_slugs\") between 0 and 32 else false end))), false)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.technologies": {
+      "name": "technologies",
+      "schema": "",
+      "columns": {
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "short_description": {
+          "name": "short_description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "category_slug": {
+          "name": "category_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "languages": {
+          "name": "languages",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "difficulty": {
+          "name": "difficulty",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "best_for": {
+          "name": "best_for",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "not_ideal_for": {
+          "name": "not_ideal_for",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "strengths": {
+          "name": "strengths",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "weaknesses": {
+          "name": "weaknesses",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "use_cases": {
+          "name": "use_cases",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tags": {
+          "name": "tags",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "website": {
+          "name": "website",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "documentation": {
+          "name": "documentation",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "github": {
+          "name": "github",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "license": {
+          "name": "license",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "popularity": {
+          "name": "popularity",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "legacy_popularity": {
+          "name": "legacy_popularity",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "popularity_context": {
+          "name": "popularity_context",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "scores": {
+          "name": "scores",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "score_rationales": {
+          "name": "score_rationales",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "rubric_id": {
+          "name": "rubric_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "scope": {
+          "name": "scope",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "facts": {
+          "name": "facts",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "eligible_roles": {
+          "name": "eligible_roles",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "covers": {
+          "name": "covers",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "language_slugs": {
+          "name": "language_slugs",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "content_version": {
+          "name": "content_version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "review_status": {
+          "name": "review_status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "reviewed_on": {
+          "name": "reviewed_on",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "published": {
+          "name": "published",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "technologies_category_idx": {
+          "name": "technologies_category_idx",
+          "columns": [
+            {
+              "expression": "category_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "technologies_published_idx": {
+          "name": "technologies_published_idx",
+          "columns": [
+            {
+              "expression": "published",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "technologies_public_lookup_idx": {
+          "name": "technologies_public_lookup_idx",
+          "columns": [
+            {
+              "expression": "content_version",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "published",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "name",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "technologies_category_slug_categories_slug_fk": {
+          "name": "technologies_category_slug_categories_slug_fk",
+          "tableFrom": "technologies",
+          "tableTo": "categories",
+          "columnsFrom": [
+            "category_slug"
+          ],
+          "columnsTo": [
+            "slug"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "technologies_slug_version_uq": {
+          "name": "technologies_slug_version_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "slug",
+            "content_version"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "technologies_version_ck": {
+          "name": "technologies_version_ck",
+          "value": "\"technologies\".\"content_version\" in (0, 1)"
+        },
+        "technologies_publication_ck": {
+          "name": "technologies_publication_ck",
+          "value": "coalesce(\n    (not \"technologies\".\"published\" or \"technologies\".\"content_version\" = 1) and\n    (\"technologies\".\"content_version\" = 0 or (\"technologies\".\"review_status\" = 'source-reviewed' and \"technologies\".\"reviewed_on\" ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' and (\"technologies\".\"slug\" ~ '^[a-z0-9]+(-[a-z0-9]+)*$' and char_length(\"technologies\".\"slug\") <= 64 and char_length(btrim(\"technologies\".\"name\")) > 0 and char_length(\"technologies\".\"name\") <= 2000 and char_length(btrim(\"technologies\".\"short_description\")) > 0 and char_length(\"technologies\".\"short_description\") <= 2000\n    and \"technologies\".\"difficulty\" in ('beginner', 'intermediate', 'advanced') and char_length(btrim(\"technologies\".\"website\")) > 0 and char_length(\"technologies\".\"website\") <= 2048 and char_length(btrim(\"technologies\".\"documentation\")) > 0 and char_length(\"technologies\".\"documentation\") <= 2048\n    and char_length(btrim(\"technologies\".\"scope\")) > 0 and char_length(\"technologies\".\"scope\") <= 2000 and \"technologies\".\"rubric_id\" ~ '^[a-z0-9]+(-[a-z0-9]+)*$' and char_length(\"technologies\".\"rubric_id\") <= 64 and case when jsonb_typeof(\"technologies\".\"facts\") = 'array' then jsonb_array_length(\"technologies\".\"facts\") between 1 and 16 else false end\n    and case when jsonb_typeof(\"technologies\".\"eligible_roles\") = 'array' then jsonb_array_length(\"technologies\".\"eligible_roles\") between 0 and 8 else false end and \"technologies\".\"eligible_roles\" <@ '[\"language\",\"frontend\",\"backend\",\"database\",\"orm\",\"ui\",\"testing\",\"deployment\"]'::jsonb\n    and (\"technologies\".\"covers\" is null or (case when jsonb_typeof(\"technologies\".\"covers\") = 'array' then jsonb_array_length(\"technologies\".\"covers\") between 0 and 1 else false end and \"technologies\".\"covers\" <@ '[\"backend\"]'::jsonb))\n    and (\"technologies\".\"language_slugs\" is null or case when jsonb_typeof(\"technologies\".\"language_slugs\") = 'array' then jsonb_array_length(\"technologies\".\"language_slugs\") between 0 and 32 else false end)\n    and case when jsonb_typeof(\"technologies\".\"best_for\") = 'array' then jsonb_array_length(\"technologies\".\"best_for\") between 1 and 32 else false end and case when jsonb_typeof(\"technologies\".\"not_ideal_for\") = 'array' then jsonb_array_length(\"technologies\".\"not_ideal_for\") between 1 and 32 else false end and case when jsonb_typeof(\"technologies\".\"strengths\") = 'array' then jsonb_array_length(\"technologies\".\"strengths\") between 1 and 32 else false end and case when jsonb_typeof(\"technologies\".\"weaknesses\") = 'array' then jsonb_array_length(\"technologies\".\"weaknesses\") between 1 and 32 else false end))), false)"
+        },
+        "technologies_ratings_reviewed_ck": {
+          "name": "technologies_ratings_reviewed_ck",
+          "value": "coalesce(\"technologies\".\"content_version\" = 0 or (case when jsonb_typeof(\"technologies\".\"scores\") = 'object' then \"technologies\".\"scores\" ?& array['beginnerFriendly', 'performance', 'scalability', 'seo', 'realtime', 'developmentSpeed', 'ecosystem', 'costEfficiency']::text[] and \"technologies\".\"scores\" - array['beginnerFriendly', 'performance', 'scalability', 'seo', 'realtime', 'developmentSpeed', 'ecosystem', 'costEfficiency']::text[] = '{}'::jsonb else false end and case when jsonb_typeof(\"technologies\".\"score_rationales\") = 'object' then \"technologies\".\"score_rationales\" ?& array['beginnerFriendly', 'performance', 'scalability', 'seo', 'realtime', 'developmentSpeed', 'ecosystem', 'costEfficiency']::text[] and \"technologies\".\"score_rationales\" - array['beginnerFriendly', 'performance', 'scalability', 'seo', 'realtime', 'developmentSpeed', 'ecosystem', 'costEfficiency']::text[] = '{}'::jsonb else false end and (\n    case when jsonb_typeof(\"technologies\".\"scores\"->'beginnerFriendly') = 'number' then\n      (\"technologies\".\"scores\"->>'beginnerFriendly')::numeric between 1 and 5 and (\"technologies\".\"scores\"->>'beginnerFriendly')::numeric = trunc((\"technologies\".\"scores\"->>'beginnerFriendly')::numeric)\n    else false end and jsonb_typeof(\"technologies\".\"score_rationales\"->'beginnerFriendly') = 'string' and char_length(btrim(\"technologies\".\"score_rationales\"->>'beginnerFriendly')) > 0 and char_length(\"technologies\".\"score_rationales\"->>'beginnerFriendly') <= 2000\n  ) and (\n    case when jsonb_typeof(\"technologies\".\"scores\"->'performance') = 'number' then\n      (\"technologies\".\"scores\"->>'performance')::numeric between 1 and 5 and (\"technologies\".\"scores\"->>'performance')::numeric = trunc((\"technologies\".\"scores\"->>'performance')::numeric)\n    else false end and jsonb_typeof(\"technologies\".\"score_rationales\"->'performance') = 'string' and char_length(btrim(\"technologies\".\"score_rationales\"->>'performance')) > 0 and char_length(\"technologies\".\"score_rationales\"->>'performance') <= 2000\n  ) and (\n    case when jsonb_typeof(\"technologies\".\"scores\"->'scalability') = 'number' then\n      (\"technologies\".\"scores\"->>'scalability')::numeric between 1 and 5 and (\"technologies\".\"scores\"->>'scalability')::numeric = trunc((\"technologies\".\"scores\"->>'scalability')::numeric)\n    else false end and jsonb_typeof(\"technologies\".\"score_rationales\"->'scalability') = 'string' and char_length(btrim(\"technologies\".\"score_rationales\"->>'scalability')) > 0 and char_length(\"technologies\".\"score_rationales\"->>'scalability') <= 2000\n  ) and (\n    case when jsonb_typeof(\"technologies\".\"scores\"->'seo') = 'number' then\n      (\"technologies\".\"scores\"->>'seo')::numeric between 1 and 5 and (\"technologies\".\"scores\"->>'seo')::numeric = trunc((\"technologies\".\"scores\"->>'seo')::numeric)\n    else false end and jsonb_typeof(\"technologies\".\"score_rationales\"->'seo') = 'string' and char_length(btrim(\"technologies\".\"score_rationales\"->>'seo')) > 0 and char_length(\"technologies\".\"score_rationales\"->>'seo') <= 2000\n  ) and (\n    case when jsonb_typeof(\"technologies\".\"scores\"->'realtime') = 'number' then\n      (\"technologies\".\"scores\"->>'realtime')::numeric between 1 and 5 and (\"technologies\".\"scores\"->>'realtime')::numeric = trunc((\"technologies\".\"scores\"->>'realtime')::numeric)\n    else false end and jsonb_typeof(\"technologies\".\"score_rationales\"->'realtime') = 'string' and char_length(btrim(\"technologies\".\"score_rationales\"->>'realtime')) > 0 and char_length(\"technologies\".\"score_rationales\"->>'realtime') <= 2000\n  ) and (\n    case when jsonb_typeof(\"technologies\".\"scores\"->'developmentSpeed') = 'number' then\n      (\"technologies\".\"scores\"->>'developmentSpeed')::numeric between 1 and 5 and (\"technologies\".\"scores\"->>'developmentSpeed')::numeric = trunc((\"technologies\".\"scores\"->>'developmentSpeed')::numeric)\n    else false end and jsonb_typeof(\"technologies\".\"score_rationales\"->'developmentSpeed') = 'string' and char_length(btrim(\"technologies\".\"score_rationales\"->>'developmentSpeed')) > 0 and char_length(\"technologies\".\"score_rationales\"->>'developmentSpeed') <= 2000\n  ) and (\n    case when jsonb_typeof(\"technologies\".\"scores\"->'ecosystem') = 'number' then\n      (\"technologies\".\"scores\"->>'ecosystem')::numeric between 1 and 5 and (\"technologies\".\"scores\"->>'ecosystem')::numeric = trunc((\"technologies\".\"scores\"->>'ecosystem')::numeric)\n    else false end and jsonb_typeof(\"technologies\".\"score_rationales\"->'ecosystem') = 'string' and char_length(btrim(\"technologies\".\"score_rationales\"->>'ecosystem')) > 0 and char_length(\"technologies\".\"score_rationales\"->>'ecosystem') <= 2000\n  ) and (\n    case when jsonb_typeof(\"technologies\".\"scores\"->'costEfficiency') = 'number' then\n      (\"technologies\".\"scores\"->>'costEfficiency')::numeric between 1 and 5 and (\"technologies\".\"scores\"->>'costEfficiency')::numeric = trunc((\"technologies\".\"scores\"->>'costEfficiency')::numeric)\n    else false end and jsonb_typeof(\"technologies\".\"score_rationales\"->'costEfficiency') = 'string' and char_length(btrim(\"technologies\".\"score_rationales\"->>'costEfficiency')) > 0 and char_length(\"technologies\".\"score_rationales\"->>'costEfficiency') <= 2000\n  )), false)"
+        },
+        "technologies_popularity_ck": {
+          "name": "technologies_popularity_ck",
+          "value": "coalesce(\n    (\"technologies\".\"content_version\" = 0 and \"technologies\".\"popularity\" is null and \"technologies\".\"popularity_context\" is null) or\n    (\"technologies\".\"content_version\" = 1 and case when jsonb_typeof(\"technologies\".\"popularity_context\") = 'object' then\n      (\"technologies\".\"popularity_context\"->>'status' = 'unmeasured' and \"technologies\".\"popularity\" is null\n        and jsonb_typeof(\"technologies\".\"popularity_context\"->'note') = 'string' and char_length(btrim(\"technologies\".\"popularity_context\"->>'note')) > 0 and char_length(\"technologies\".\"popularity_context\"->>'note') <= 2000) or\n      (\"technologies\".\"popularity_context\"->>'status' = 'measured' and \"technologies\".\"popularity\" >= 0 and \"technologies\".\"popularity\" <= 9007199254740991\n        and \"technologies\".\"popularity\" = trunc(\"technologies\".\"popularity\") and jsonb_typeof(\"technologies\".\"popularity_context\"->'basis') = 'string'\n        and char_length(btrim(\"technologies\".\"popularity_context\"->>'basis')) > 0 and char_length(\"technologies\".\"popularity_context\"->>'basis') <= 2000 and jsonb_typeof(\"technologies\".\"popularity_context\"->'measuredOn') = 'string'\n        and \"technologies\".\"popularity_context\"->>'measuredOn' ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' and case when jsonb_typeof(\"technologies\".\"popularity_context\"->'evidenceRefs') = 'array' then jsonb_array_length(\"technologies\".\"popularity_context\"->'evidenceRefs') between 1 and 32 else false end)\n      else false end), false)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.technology_relations": {
+      "name": "technology_relations",
+      "schema": "",
+      "columns": {
+        "source_slug": {
+          "name": "source_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "target_slug": {
+          "name": "target_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "content_version": {
+          "name": "content_version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        }
+      },
+      "indexes": {
+        "technology_relations_target_idx": {
+          "name": "technology_relations_target_idx",
+          "columns": [
+            {
+              "expression": "target_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "content_version",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "technology_relations_source_version_fk": {
+          "name": "technology_relations_source_version_fk",
+          "tableFrom": "technology_relations",
+          "tableTo": "technologies",
+          "columnsFrom": [
+            "source_slug",
+            "content_version"
+          ],
+          "columnsTo": [
+            "slug",
+            "content_version"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "technology_relations_target_version_fk": {
+          "name": "technology_relations_target_version_fk",
+          "tableFrom": "technology_relations",
+          "tableTo": "technologies",
+          "columnsFrom": [
+            "target_slug",
+            "content_version"
+          ],
+          "columnsTo": [
+            "slug",
+            "content_version"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "technology_relations_source_slug_target_slug_kind_pk": {
+          "name": "technology_relations_source_slug_target_slug_kind_pk",
+          "columns": [
+            "source_slug",
+            "target_slug",
+            "kind"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "technology_relations_version_ck": {
+          "name": "technology_relations_version_ck",
+          "value": "\"technology_relations\".\"content_version\" in (0, 1)"
+        },
+        "technology_relations_reviewed_ck": {
+          "name": "technology_relations_reviewed_ck",
+          "value": "coalesce(\"technology_relations\".\"content_version\" = 0 or (\"technology_relations\".\"kind\" in ('works_with', 'alternative') and \"technology_relations\".\"source_slug\" <> \"technology_relations\".\"target_slug\"), false)"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

@@ -18,7 +18,7 @@ export default function RootLayout({ children }) {
           <div className="flex min-h-screen flex-col">
             <a href="#main-content" className="sr-only z-50 rounded-md bg-foreground px-4 py-2 text-background focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to main content</a>
             <SiteHeader />
-            <main id="main-content" className="flex flex-1 flex-col">{children}</main>
+            <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col">{children}</main>
             <SiteFooter />
           </div>
           <Toaster />

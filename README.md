@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# DEVSTACK
 
-## Getting Started
+DEVSTACK เป็นเว็บที่กำลังพัฒนาเพื่อช่วยค้นหาเครื่องมือสร้างเว็บ เข้าใจข้อดีและข้อจำกัด เปรียบเทียบชุดเทคโนโลยี และวางเส้นทางเรียนต่อ. หน้าผลิตภัณฑ์ใช้ภาษาอังกฤษ; เอกสารประสานงานใช้ภาษาไทย.
 
-First, run the development server:
+## เริ่มอ่าน
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- [รับงานต่อสำหรับแชตใหม่หรือ AI ตัวอื่น](docs/handoffs/2026-10-23-next-session.md)
+- [ศูนย์เอกสาร](docs/README.md) — เลือกอ่านสถานะ แผน ออกแบบ หรือหลักฐานตามเรื่องที่ต้องการ
+- [สถานะและงานถัดไป](tasks/todo.md) — รายการงานกลางใน workspace
+- [แผนส่งมอบ](tasks/plan.md) — เป้าหมาย ลำดับงาน และเกณฑ์ตรวจรับ
+
+## สถานะ ณ 25 ตุลาคม 2026
+
+**ล่าสุดทำส่วนเตรียมข้อมูลเสร็จแล้ว แต่เว็บยังไม่ได้เชื่อมข้อมูลชุดนี้กับฐานข้อมูลจริง.** หากเปิดเว็บตอนนี้ จะยังไม่เห็นหน้าตาหรือฟีเจอร์ใหม่จากงานรอบนี้.
+
+| ส่วนงาน | สถานะที่ตรวจแล้ว |
+| --- | --- |
+| เนื้อหาชุดแรก | เตรียม 12 เครื่องมือ 27 แหล่งอ้างอิง 3 ชุด Stack และ 1 เส้นทางเรียน 8 ขั้น พร้อมข้อประเมินความเข้ากัน 10 รายการ โดยคงสถานะยังไม่เผยแพร่ |
+| การแปลงข้อมูลก่อนเก็บและหลังอ่าน | ทำแล้วและทดสอบในเครื่อง ชื่อ ข้อจำกัด คะแนนพร้อมเหตุผล แหล่งอ้างอิง และลำดับบทเรียนคงอยู่ครบ |
+| การเขียนและอ่านข้อมูลบน Neon | ยังไม่เสร็จสำหรับโค้ดชุดนี้ ต้องทำตัวบันทึก ตัวอ่าน และทดสอบกับฐานข้อมูลจริง |
+| หน้าตาและการใช้งานสามหน้าแรก | มีแบบและสเปก Home → ค้นหาเครื่องมือ → รายละเอียดเครื่องมือแล้ว ยังไม่ได้เชื่อมสามหน้านี้กับข้อมูลจริง |
+
+### ทีมทำอะไรในรอบล่าสุด
+
+- **ผู้พัฒนา:** เพิ่มตัวแปลงข้อมูลและตัวเตรียมเนื้อหา พร้อมชุดทดสอบ รวมโค้ดใหม่ 4 ไฟล์ การแก้ข้อมูลสำเนาไม่กระทบต้นฉบับหรือรอบอื่น
+- **ผู้ออกแบบ:** ทบทวนการค้นหา การย้อนกลับ และข้อความเมื่อไม่มีข้อมูลหรือเกิดข้อผิดพลาด ใช้แบบเดิม 47 ภาพต่อได้ รายละเอียดด้านการค้นหาบางส่วนยังต้องตกลงกับผู้พัฒนาก่อนเขียน
+- **ผู้ตรวจ:** อ่านโค้ด ทดสอบซ้ำ ตรวจขอบเขตการแก้ไฟล์ และอัปเดตแผนกับบันทึกส่งต่องาน เลื่อนระบบย้ายข้อมูลเก่าอัตโนมัติออกไปเพื่อลดความซับซ้อนในรุ่นแรก
+
+**ผลทดสอบล่าสุดวันที่25:** ผู้ตรวจรันชุดทดสอบรวมผ่าน **362 กรณี / 29 ไฟล์** พร้อมตรวจชนิดข้อมูลและ Lint ของไฟล์ใหม่ผ่าน ดู [หลักฐานและข้อจำกัด](docs/handoffs/2026-10-25-s09b2a-review.md). ผลนี้พิสูจน์การทำงานในเครื่อง ยังไม่พิสูจน์การบันทึกฐานข้อมูลจริงหรือความปลอดภัยของเว็บครบทุกส่วน. Build ล่าสุดที่ตรวจรับเป็นวันที่23 ตาม [ผลตรวจเดิม](docs/handoffs/2026-10-23-s08b3-review.md); รอบแก้เอกสารนี้ไม่ได้รันทดสอบหรือ Build ใหม่.
+
+### งานถัดไป
+
+1. กำหนดกติกาว่าจะแก้ เพิ่ม หรือลบข้อมูลรายการใดได้ และให้หยุดเมื่อข้อมูลเดิมไม่ตรงกับขอบเขตที่ตรวจไว้
+2. ทำตัวบันทึกให้ข้อมูลทั้งชุดสำเร็จร่วมกัน และตรวจการย้อนคืนเมื่อเกิดข้อผิดพลาด
+3. ทำตัวอ่านข้อมูลที่เผยแพร่แล้ว ทดสอบกับ Neon ตามขั้นที่อนุญาต แล้วเชื่อมสามหน้าแรก
+
+ตอนนี้ผู้พัฒนาและผู้ออกแบบส่งงานรอบนี้แล้ว ยังไม่เริ่มตัวคำนวณการเปลี่ยนข้อมูลขั้นถัดไปหรือการเขียนฐานข้อมูลจริง. รุ่นแรกยังไม่เสร็จ รายละเอียดงานและเกณฑ์ตรวจรับอยู่ใน [รายการงานกลาง](tasks/todo.md).
+
+## เปิดในเครื่องบน Windows
+
+```powershell
+Set-Location 'D:\Jirawat\Project\L\DEVSTACK'
+npm.cmd ci
+npm.cmd run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+ใช้ dependencies ที่ติดตั้งอยู่ได้เมื่อไม่ต้องติดตั้งใหม่. เปิด [localhost:3000](http://localhost:3000). Node ที่กำหนดใน package.json คือ >=24 <27.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+| คำสั่ง | ใช้ทำอะไร |
+| --- | --- |
+| `npm.cmd run lint` | ตรวจรูปแบบโค้ด |
+| `npm.cmd run typecheck` | ตรวจชนิดข้อมูล |
+| `npm.cmd run test:run` | รัน unit tests |
+| `npm.cmd run build` | สั่ง production build ตาม script ปัจจุบัน; หลักฐาน B3 ใช้ guarded webpack build แยกตาม handoff |
+| `npm.cmd run test:e2e -- --reporter=line` | Browser tests; ดูพอร์ตและอุปกรณ์ใน playwright.config.js |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+คำสั่ง DB ต้องยึด dispatch และ gate ของขั้นนั้น. CLI migrate ที่ไม่มี flag ตั้งใจให้แสดงแผนในเครื่อง; `--apply` เชื่อมต่อและเปลี่ยนฐานข้อมูลจริง จึงยังไม่อยู่ในขอบเขตที่รับแล้ว. Seed เดิมปิดไว้รอ S09. เครื่องมือ generate มีข้อจำกัดการโหลด environment ของ CLI ตาม [บันทึก B2b](docs/handoffs/2026-10-21-s08b2b-migration.md); offline config เพียงอย่างเดียวไม่รับรองการแยก environment.
 
-## Learn More
+## โครงสร้างและสิ่งที่ต้องรู้ก่อนพัฒนา
 
-To learn more about Next.js, take a look at the following resources:
+- `src/app/`, `src/components/` — หน้าเว็บ เมนู ธีม และองค์ประกอบ UI
+- `src/types/`, `src/data/`, `src/lib/` — สัญญาข้อมูล เนื้อหา และกฎหลัก
+- `src/db/`, `drizzle/` — การเชื่อมต่อ โครงสร้าง ตัวรัน และประวัติ migration
+- `docs/` — ข้อกำหนด ออกแบบ หลักฐาน และบันทึกส่งงาน
+- `tasks/` — แผนและสถานะกลางในเครื่อง
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+ใช้ Next.js/React กับ Neon PostgreSQL/Drizzle. ก่อนแก้ source ให้อ่าน AGENTS.md และคู่มือ Next ที่ติดตั้ง. ค่าลับใช้ private environment ซึ่งถูก ignore; `.env.example` เป็นตัวอย่าง ไม่ใช่ที่เก็บรหัสจริง.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+AGENTS.md, CLAUDE.md, brief และ tasks/ ถูก Git-ignore ตามการตั้งค่าเดิม จึงต้องเก็บพร้อม workspace เมื่อย้ายเครื่อง. ถ้า clone แล้วไม่มี tasks ให้เริ่มจากศูนย์เอกสารและผลตรวจล่าสุด พร้อมกู้แผนที่อนุมัติก่อนรับงานต่อ. รอบจัดเอกสารนี้ไม่ได้เปลี่ยนการตั้งค่า Git.

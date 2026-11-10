@@ -1,0 +1,109 @@
+{
+  "startedOn": "2026-10-16",
+  "checkedOn": "2026-10-17",
+  "figmaFile": "https://www.figma.com/design/npZ517gbUdY8LvTVzFGGLn",
+  "figmaStatus": "Editable layers created; text HUG and secondary button fixes committed; no vertical sibling overlap in structural report. Post-fix screenshot unavailable: Starter MCP tool quota reached.",
+  "htmlStatus": "Independent same-content preview; 10 screenshots visually inspected; automated basic navigation and horizontal bounds passed. Not a pixel-match or Figma final verification.",
+  "screens": [
+    {
+      "key": "homeM",
+      "name": "Home",
+      "width": 375,
+      "figmaUrl": "https://www.figma.com/design/npZ517gbUdY8LvTVzFGGLn?node-id=2-266",
+      "nodeId": "2:266",
+      "htmlHash": "#homeM",
+      "verifiedHtmlPreview": "preview-homeM.png",
+      "preFixFigmaEvidence": "figma-before-fix/homeM.png"
+    },
+    {
+      "key": "questionsM",
+      "name": "Questions",
+      "width": 375,
+      "figmaUrl": "https://www.figma.com/design/npZ517gbUdY8LvTVzFGGLn?node-id=2-267",
+      "nodeId": "2:267",
+      "htmlHash": "#questionsM",
+      "verifiedHtmlPreview": "preview-questionsM.png",
+      "preFixFigmaEvidence": "figma-before-fix/questionsM.png"
+    },
+    {
+      "key": "resultsM",
+      "name": "Results specimen",
+      "width": 375,
+      "figmaUrl": "https://www.figma.com/design/npZ517gbUdY8LvTVzFGGLn?node-id=2-268",
+      "nodeId": "2:268",
+      "htmlHash": "#resultsM",
+      "verifiedHtmlPreview": "preview-resultsM.png",
+      "preFixFigmaEvidence": "figma-before-fix/resultsM.png"
+    },
+    {
+      "key": "emptyM",
+      "name": "Insufficient data",
+      "width": 375,
+      "figmaUrl": "https://www.figma.com/design/npZ517gbUdY8LvTVzFGGLn?node-id=2-269",
+      "nodeId": "2:269",
+      "htmlHash": "#emptyM",
+      "verifiedHtmlPreview": "preview-emptyM.png",
+      "preFixFigmaEvidence": "figma-before-fix/emptyM.png"
+    },
+    {
+      "key": "builderM",
+      "name": "Builder",
+      "width": 375,
+      "figmaUrl": "https://www.figma.com/design/npZ517gbUdY8LvTVzFGGLn?node-id=2-270",
+      "nodeId": "2:270",
+      "htmlHash": "#builderM",
+      "verifiedHtmlPreview": "preview-builderM.png",
+      "preFixFigmaEvidence": "figma-before-fix/builderM.png"
+    },
+    {
+      "key": "restoreM",
+      "name": "Restore issues",
+      "width": 375,
+      "figmaUrl": "https://www.figma.com/design/npZ517gbUdY8LvTVzFGGLn?node-id=2-271",
+      "nodeId": "2:271",
+      "htmlHash": "#restoreM",
+      "verifiedHtmlPreview": "preview-restoreM.png",
+      "preFixFigmaEvidence": "figma-before-fix/restoreM.png"
+    },
+    {
+      "key": "menuM",
+      "name": "Navigation",
+      "width": 375,
+      "figmaUrl": "https://www.figma.com/design/npZ517gbUdY8LvTVzFGGLn?node-id=2-272",
+      "nodeId": "2:272",
+      "htmlHash": "#menuM",
+      "verifiedHtmlPreview": "preview-menuM.png",
+      "preFixFigmaEvidence": "figma-before-fix/menuM.png"
+    },
+    {
+      "key": "homeD",
+      "name": "Home",
+      "width": 1280,
+      "figmaUrl": "https://www.figma.com/design/npZ517gbUdY8LvTVzFGGLn?node-id=2-273",
+      "nodeId": "2:273",
+      "htmlHash": "#homeD",
+      "verifiedHtmlPreview": "preview-homeD.png",
+      "preFixFigmaEvidence": "figma-before-fix/homeD.png"
+    },
+    {
+      "key": "resultsD",
+      "name": "Results specimen",
+      "width": 1280,
+      "figmaUrl": "https://www.figma.com/design/npZ517gbUdY8LvTVzFGGLn?node-id=2-274",
+      "nodeId": "2:274",
+      "htmlHash": "#resultsD",
+      "verifiedHtmlPreview": "preview-resultsD.png",
+      "preFixFigmaEvidence": "figma-before-fix/resultsD.png"
+    },
+    {
+      "key": "flow",
+      "name": "IA and wireflows",
+      "width": 1800,
+      "figmaUrl": "https://www.figma.com/design/npZ517gbUdY8LvTVzFGGLn?node-id=2-275",
+      "nodeId": "2:275",
+      "htmlHash": "#flow",
+      "verifiedHtmlPreview": "preview-flow.png",
+      "preFixFigmaEvidence": "figma-before-fix/flow.png"
+    }
+  ]
+}

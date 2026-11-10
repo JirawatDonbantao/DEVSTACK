@@ -1,0 +1,74 @@
+{
+  "checkedOn": "2026-10-17",
+  "artifact": "Isolated HTML preview, not a Figma export or application test",
+  "captures": [
+    {
+      "key": "homeM",
+      "width": 375,
+      "height": 991,
+      "horizontalOverflow": []
+    },
+    {
+      "key": "questionsM",
+      "width": 375,
+      "height": 1245,
+      "horizontalOverflow": []
+    },
+    {
+      "key": "resultsM",
+      "width": 375,
+      "height": 1738,
+      "horizontalOverflow": []
+    },
+    {
+      "key": "emptyM",
+      "width": 375,
+      "height": 929,
+      "horizontalOverflow": []
+    },
+    {
+      "key": "builderM",
+      "width": 375,
+      "height": 1514,
+      "horizontalOverflow": []
+    },
+    {
+      "key": "restoreM",
+      "width": 375,
+      "height": 1264,
+      "horizontalOverflow": []
+    },
+    {
+      "key": "menuM",
+      "width": 375,
+      "height": 924,
+      "horizontalOverflow": []
+    },
+    {
+      "key": "homeD",
+      "width": 1280,
+      "height": 636,
+      "horizontalOverflow": []
+    },
+    {
+      "key": "resultsD",
+      "width": 1280,
+      "height": 1094,
+      "horizontalOverflow": []
+    },
+    {
+      "key": "flow",
+      "width": 1800,
+      "height": 1025,
+      "horizontalOverflow": []
+    }
+  ],
+  "errors": [],
+  "walkthrough": {
+    "homeQuestionsResultsBuilderAndBack": true,
+    "staticSummaryPreserved": true,
+    "insufficientDataToFlowToRestore": true,
+    "clipboardIsPlaceholder": true
+  },
+  "limits": "Static form values; no scoring, form editing, clipboard, persistence, responsive application, keyboard or assistive-technology certification."
+}
