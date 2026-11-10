@@ -33,7 +33,7 @@ export default function StacksPage() {
               <p className="text-lg leading-8">{stack.description}</p>
               <p className="mt-2 text-sm text-warning">{stack.beforeYouUse[0]}</p>
               <Link href={`/stacks/${stack.slug}`} className="mt-4 inline-flex min-h-9 items-center gap-1 font-semibold text-primary hover:underline">
-                View stack<span className="sr-only">: {stack.name}</span><ArrowRight className="size-4" aria-hidden="true" />
+                View stack<span className="sr-only"> for {stack.name}</span><ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             </div>
           </li>

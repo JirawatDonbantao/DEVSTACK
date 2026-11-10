@@ -2,7 +2,7 @@ const { expect, test } = require("@playwright/test");
 const { mkdirSync } = require("node:fs");
 const { join } = require("node:path");
 
-const routes = ["/", "/about", "/builder", "/compare", "/favorites", "/learning-paths", "/recommend", "/stacks", "/technologies", "/ui-audit"];
+const routes = ["/", "/about", "/builder", "/compare", "/compare?items=react,vue,svelte", "/favorites", "/learning-paths", "/recommend", "/stacks", "/stacks/nextjs-fullstack", "/technologies", "/technologies?role=data&q=sql", "/technologies/react", "/technologies/vue", "/ui-audit"];
 const evidenceDirectory = join(process.cwd(), "output", "playwright", "foundation");
 
 for (const width of [375, 768, 1280]) {
