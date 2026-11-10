@@ -1,13 +1,13 @@
 const { expect, test } = require("@playwright/test");
 
 const connectedRoutes = [
-  ["/", "Choose tools with reasons, not hype."],
+  ["/", "Choose your project’s tools."],
   ["/about", "Decisions before dependencies"],
-  ["/builder", "Build your own stack"],
+  ["/builder", "Stack builder isn’t available yet."],
   ["/compare", "Compare technologies"],
-  ["/favorites", "Favorites"],
-  ["/learning-paths", "Learning paths"],
-  ["/recommend", "Find a stack that fits"],
+  ["/favorites", "Saved items isn’t available yet."],
+  ["/learning-paths", "Learning paths isn’t available yet."],
+  ["/recommend", "Stack recommendations isn’t available yet."],
   ["/stacks", "Stack templates"],
   ["/technologies", "Explore technologies"],
 ];
@@ -25,7 +25,7 @@ test("the shared shell leads from Home to Explore", async ({ page }) => {
   await expect(
     page.getByRole("heading", {
       level: 1,
-      name: "Choose tools with reasons, not hype.",
+      name: "Choose your project’s tools.",
     }),
   ).toBeVisible();
 
@@ -92,9 +92,9 @@ test("the mobile navigation remains reachable in a short landscape viewport", as
   expect(dialogBox.y).toBeGreaterThanOrEqual(0);
   expect(dialogBox.y + dialogBox.height).toBeLessThanOrEqual(360);
 
-  const recommendationLink = dialog.getByRole("link", { name: "Find my stack" });
-  await recommendationLink.scrollIntoViewIfNeeded();
-  await expect(recommendationLink).toBeVisible();
+  const lastLink = dialog.getByRole("link", { name: "Compare" });
+  await lastLink.scrollIntoViewIfNeeded();
+  await expect(lastLink).toBeVisible();
 });
 
 test("motion is disabled when the user requests reduced motion", async ({ page }) => {
