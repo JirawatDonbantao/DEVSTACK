@@ -100,6 +100,9 @@ function toPublic(technology: Technology): PublicTechnology {
 }
 
 const allTechnologies: readonly PublicTechnology[] = catalog.map(toPublic).sort(compareByName);
+// The catalog lists the most widely used tools of each category first; alternatives keep that order.
+const catalogRank = new Map(catalog.map((technology, index) => [technology.slug, index]));
+const byCatalogRank = (left: PublicTechnology, right: PublicTechnology) => (catalogRank.get(left.slug) ?? 0) - (catalogRank.get(right.slug) ?? 0);
 
 export function compareByName(left: { name: string; slug: string }, right: { name: string; slug: string }) {
   return left.name.localeCompare(right.name, "en", { sensitivity: "base", numeric: true }) || left.slug.localeCompare(right.slug);
@@ -122,7 +125,7 @@ export function getAlternatives(slug: string, limit = 4): PublicTechnology[] {
   const technology = getTechnology(slug);
   if (!technology) return [];
   const roleIds = new Set(technology.roles.map((role) => role.id));
-  const sameCategory = allTechnologies.filter((other) => other.slug !== slug && other.category === technology.category);
-  const sameRole = allTechnologies.filter((other) => other.slug !== slug && other.category !== technology.category && other.roles.some((role) => roleIds.has(role.id)));
+  const sameCategory = allTechnologies.filter((other) => other.slug !== slug && other.category === technology.category).sort(byCatalogRank);
+  const sameRole = allTechnologies.filter((other) => other.slug !== slug && other.category !== technology.category && other.roles.some((role) => roleIds.has(role.id))).sort(byCatalogRank);
   return [...sameCategory, ...sameRole].slice(0, limit);
 }

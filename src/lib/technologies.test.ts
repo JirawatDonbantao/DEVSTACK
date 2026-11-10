@@ -65,5 +65,6 @@ describe("public technology reader", () => {
     expect(alternatives).toHaveLength(4);
     expect(alternatives).not.toContain("react");
     expect(alternatives.slice(0, 4).every((slug) => getTechnology(slug)!.category === "frontend")).toBe(true);
+    expect(alternatives.slice(0, 2)).toEqual(["vue", "svelte"]);
   });
 });
