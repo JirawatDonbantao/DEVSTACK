@@ -71,3 +71,22 @@ test("Back to results returns to the same list position, and only when the tool 
   await expect(page.getByRole("link", { name: "← Explore tools" })).toBeVisible();
   await expect(page.getByRole("link", { name: "← Back to results" })).toHaveCount(0);
 });
+
+test("the search box follows the URL on Back, and filters can be cleared while results show", async ({ page }) => {
+  await page.goto("/technologies");
+  await page.getByLabel("Search tools").fill("python");
+  await page.getByRole("button", { name: "Search" }).click();
+  await expect(page).toHaveURL(/q=python/);
+  await page.getByRole("navigation", { name: "Filter by role" }).getByRole("link", { name: "Data" }).click();
+  await expect(page.getByRole("status")).toHaveText("1 tool");
+
+  await page.getByRole("link", { name: "Clear filters" }).click();
+  await expect(page).toHaveURL(/\/technologies\?q=python$/);
+  await page.getByRole("link", { name: "Clear search" }).click();
+  await expect(page).toHaveURL(/\/technologies$/);
+  await expect(page.getByLabel("Search tools")).toHaveValue("");
+
+  await page.goBack();
+  await expect(page).toHaveURL(/q=python/);
+  await expect(page.getByLabel("Search tools")).toHaveValue("python");
+});
