@@ -3,7 +3,7 @@ const { expect, test } = require("@playwright/test");
 // The v1 journey: Home → Explore → search + filter → detail → back to results → compare.
 test("a visitor can find a tool, read it, go back to results and compare", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "Explore tools" }).first().click();
+  await page.getByRole("main").getByRole("link", { name: "Explore tools", exact: true }).click();
   await expect(page).toHaveURL(/\/technologies$/);
   await expect(page.getByRole("heading", { level: 1, name: "Find the right tool" })).toBeVisible();
 
@@ -93,7 +93,7 @@ test("the search box follows the URL on Back, and filters can be cleared while r
 
 test("Help me choose suggests a stack from three answers and links to it", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "Answer 3 questions" }).click();
+  await page.getByRole("main").getByRole("link", { name: "Help me choose", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Help me choose" })).toBeVisible();
   await page.getByLabel(/Web app with accounts and data/).check();
   await page.getByLabel("I’ve built a small project").check();
@@ -143,4 +143,13 @@ test("Stack Builder checks pairs, never assumes unknown pairs work, and keeps th
   await expect(page.getByText(/No information yet for \d+ pair/)).toBeVisible();
   await page.reload();
   await expect(page.getByLabel("UI styling")).toHaveValue("shadcn");
+});
+
+test("Home explains who the site is for and offers one way in per situation", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByText("A free guide for students and beginners. No account needed.")).toBeVisible();
+  const start = page.getByRole("region", { name: "Start from what you know" });
+  for (const [situation, path] of [["I have a project idea", "/recommend"], ["I know a tool’s name", "/technologies"], ["I’m stuck between two or three", "/compare"], ["I already have a stack in mind", "/builder"]]) {
+    await expect(start.getByRole("link", { name: new RegExp(situation) })).toHaveAttribute("href", path);
+  }
 });

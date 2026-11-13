@@ -6,13 +6,13 @@ import type { TechnologyCategory } from "@/types/domain";
 // A pair with no note is reported as unknown — never assumed to work.
 
 export const builderSlots = [
-  { id: "frontend", label: "Browser UI", categories: ["frontend", "fullstack"] },
-  { id: "backend", label: "Server", categories: ["backend", "fullstack"] },
-  { id: "database", label: "Database", categories: ["database"] },
-  { id: "orm", label: "Data access (ORM)", categories: ["orm"] },
-  { id: "ui", label: "UI styling", categories: ["ui"] },
-  { id: "hosting", label: "Hosting", categories: ["hosting", "cloud", "devops"] },
-] as const satisfies readonly { id: string; label: string; categories: readonly TechnologyCategory[] }[];
+  { id: "frontend", label: "Browser UI", hint: "What people see and click.", categories: ["frontend", "fullstack"] },
+  { id: "backend", label: "Server", hint: "Handles requests and business rules.", categories: ["backend", "fullstack"] },
+  { id: "database", label: "Database", hint: "Where your data is stored.", categories: ["database"] },
+  { id: "orm", label: "Data access (ORM)", hint: "Lets your code read and write the database.", categories: ["orm"] },
+  { id: "ui", label: "UI styling", hint: "How the pages look.", categories: ["ui"] },
+  { id: "hosting", label: "Hosting", hint: "Puts the app online.", categories: ["hosting", "cloud", "devops"] },
+] as const satisfies readonly { id: string; label: string; hint: string; categories: readonly TechnologyCategory[] }[];
 
 export type SlotId = (typeof builderSlots)[number]["id"];
 export type BuilderSelection = Partial<Record<SlotId, PublicTechnology>>;

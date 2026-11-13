@@ -37,8 +37,9 @@ export default async function BuilderPage({ searchParams }) {
       <Form action="/builder" className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {builderSlots.map((slot) => (
           <div key={slot.id}>
-            <label htmlFor={`slot-${slot.id}`} className="mb-1.5 block text-sm font-medium">{slot.label}</label>
-            <select id={`slot-${slot.id}`} name={slot.id} defaultValue={selection[slot.id]?.slug ?? ""} key={selection[slot.id]?.slug ?? "none"}
+            <label htmlFor={`slot-${slot.id}`} className="block text-sm font-medium">{slot.label}</label>
+            <p id={`slot-${slot.id}-hint`} className="mb-1.5 text-xs text-muted-foreground">{slot.hint}</p>
+            <select id={`slot-${slot.id}`} name={slot.id} aria-describedby={`slot-${slot.id}-hint`} defaultValue={selection[slot.id]?.slug ?? ""} key={selection[slot.id]?.slug ?? "none"}
               className="h-11 w-full rounded-[var(--radius)] border border-border bg-surface px-3 text-base outline-none focus:border-primary">
               <option value="">Not needed / undecided</option>
               {optionsForSlot(slot.id).map((technology) => <option key={technology.slug} value={technology.slug}>{technology.name}</option>)}
