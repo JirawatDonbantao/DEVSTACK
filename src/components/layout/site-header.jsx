@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { Boxes, GitCompareArrows, Layers3, Menu, Route, Sparkles } from "lucide-react";
+import { Bookmark, Boxes, GitCompareArrows, Layers3, Menu, Route, Sparkles } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { ThemeToggle } from "@/components/common/theme-toggle";
+import { useSaved } from "@/components/saved/saved-store";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
@@ -31,6 +32,7 @@ function Brand() {
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const { count } = useSaved();
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/92 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-5 sm:px-8">
@@ -47,6 +49,11 @@ export function SiteHeader() {
           })}
         </nav>
         <div className="ml-auto flex items-center gap-1">
+          <Link href="/favorites" aria-label={count > 0 ? `Saved (${count})` : "Saved"} aria-current={isActive(pathname, "/favorites") ? "page" : undefined}
+            className="relative inline-flex size-10 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground">
+            <Bookmark className="size-4" aria-hidden="true" />
+            {count > 0 ? <span aria-hidden="true" className="absolute right-1 top-1 min-w-4 rounded-full bg-primary px-1 text-center text-[10px] font-semibold leading-4 text-primary-foreground">{count}</span> : null}
+          </Link>
           <ThemeToggle />
           <Dialog>
             <DialogTrigger asChild><Button variant="ghost" size="icon" className="md:hidden" aria-label="Open navigation menu"><Menu className="size-5" aria-hidden="true" /></Button></DialogTrigger>

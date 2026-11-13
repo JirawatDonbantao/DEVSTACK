@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { CompareToggle } from "@/components/compare/compare-toggle";
+import { SaveButton } from "@/components/saved/save-button";
 import { Button } from "@/components/ui/button";
 import { BackToResults } from "@/components/technology/remember-list-url";
 import { TechMark } from "@/components/technology/tech-mark";
@@ -127,6 +128,7 @@ export default async function TechnologyPage({ params }) {
         <Button asChild size="lg"><a href={technology.documentation} target="_blank" rel="noopener noreferrer">Read {technology.name} documentation<ExternalLink className="size-4" aria-hidden="true" /></a></Button>
         {websiteDiffers ? <Button asChild size="lg" variant="secondary"><a href={technology.website} target="_blank" rel="noopener noreferrer">Visit website<ExternalLink className="size-4" aria-hidden="true" /></a></Button> : null}
         <CompareToggle slug={technology.slug} name={technology.name} className="min-h-11 px-3.5 text-sm" />
+        <SaveButton kind="tools" slug={technology.slug} name={technology.name} />
       </div>
 
       <div className="mt-8 grid gap-8">

@@ -14,9 +14,10 @@ DEVSTACK เป็นเว็บที่กำลังพัฒนาเพ�
 | `/compare?items=a,b,c` | เทียบ 2–3 ตัว แชร์ลิงก์ได้ อธิบายเมื่อเลือกเครื่องมือที่ทำคนละหน้าที่ |
 | `/recommend` Help me choose | ตอบ 3 คำถาม (ประเภทโปรเจค, ประสบการณ์, ภาษา) → แนะนำ starter stack 3 ชุดพร้อมเหตุผลและสิ่งที่ไม่ตรง; กติกาเป็นฟังก์ชัน pure ใน `src/lib/stack-recommender.ts` |
 | `/stacks`, `/stacks/[slug]` | 6 starter stacks พร้อมเหตุผลของแต่ละเครื่องมือ, สิ่งที่ต้องตัดสินใจก่อนใช้ และ trade-off |
+| `/favorites` Saved | บันทึกเครื่องมือและ stack ไว้ใน browser (localStorage ไม่มีบัญชี) ลบได้ และส่งเครื่องมือที่บันทึกไปเทียบได้ |
 | `/about` | ผู้ใช้เป้าหมาย, ที่มาของข้อมูล, เทคโนโลยีที่ใช้สร้าง |
 
-ฟีเจอร์ที่ยังไม่ทำ (Builder, Saved, Learning paths) แสดงหน้า "isn't available yet" และไม่มีลิงก์ในเมนู ขอบเขตและรายการงานอยู่ใน `tasks/v0.1.md` (ไฟล์ในเครื่อง ถูก Git-ignore)
+ฟีเจอร์ที่ยังไม่ทำ (Builder, Learning paths) แสดงหน้า "isn't available yet" และไม่มีลิงก์ในเมนู ขอบเขตและรายการงานอยู่ใน `tasks/v0.1.md` (ไฟล์ในเครื่อง ถูก Git-ignore)
 
 **ผลตรวจล่าสุด 2026-11-10:** lint, typecheck, unit 393 tests, `npm run build` (91 หน้า) และ Playwright 56 tests (desktop + mobile, 375/768/1280 px, มืด/สว่าง) ผ่านทั้งหมด ยังไม่ได้ deploy
 

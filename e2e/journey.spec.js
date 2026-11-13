@@ -107,3 +107,22 @@ test("Help me choose suggests a stack from three answers and links to it", async
   await page.getByRole("link", { name: "See the full stack for Next.js full-stack app" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Next.js full-stack app" })).toBeVisible();
 });
+
+test("saved tools and stacks survive a reload and can be removed", async ({ page }) => {
+  await page.goto("/technologies/react");
+  await page.getByRole("button", { name: "Save React" }).click();
+  await expect(page.getByRole("button", { name: "Save React" })).toHaveAttribute("aria-pressed", "true");
+  await page.goto("/stacks/portfolio-site");
+  await page.getByRole("button", { name: "Save Portfolio or blog" }).click();
+  await expect(page.getByRole("link", { name: "Saved (2)" })).toBeVisible();
+
+  await page.getByRole("link", { name: "Saved (2)" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Saved" })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("link", { name: "React", exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Portfolio or blog" })).toBeVisible();
+
+  await page.getByRole("button", { name: "Remove React from saved" }).click();
+  await page.getByRole("button", { name: "Remove Portfolio or blog from saved" }).click();
+  await expect(page.getByText("Nothing saved yet.")).toBeVisible();
+});

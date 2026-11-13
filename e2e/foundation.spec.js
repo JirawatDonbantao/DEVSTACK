@@ -5,7 +5,7 @@ const connectedRoutes = [
   ["/about", "About DEVSTACK"],
   ["/builder", "Stack builder isn’t available yet."],
   ["/compare", "Compare tools"],
-  ["/favorites", "Saved items isn’t available yet."],
+  ["/favorites", "Saved"],
   ["/learning-paths", "Learning paths isn’t available yet."],
   ["/recommend", "Help me choose"],
   ["/stacks", "Start with an example"],

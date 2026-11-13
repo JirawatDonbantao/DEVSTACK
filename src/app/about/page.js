@@ -54,7 +54,7 @@ export default function AboutPage() {
         </Section>
 
         <Section title="Privacy">
-          <p>There are no accounts. Tools you pick with “+ Compare” are kept in this browser tab only and disappear when you close it.</p>
+          <p>There are no accounts. Tools you pick with “+ Compare” are kept in this browser tab only. Items you Save are kept in this browser’s local storage and never sent to a server.</p>
         </Section>
 
         <Section title="How it is built">

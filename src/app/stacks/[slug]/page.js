@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowDown, ArrowRight } from "lucide-react";
+import { SaveButton } from "@/components/saved/save-button";
 import { TechMark } from "@/components/technology/tech-mark";
 import { difficultyLabels } from "@/lib/technologies";
 import { getStarterStack, listStarterStacks } from "@/lib/starter-stacks";
@@ -25,6 +26,7 @@ export default async function StackPage({ params }) {
       <Link href="/stacks" className="text-sm font-medium text-primary hover:underline">← All starter stacks</Link>
       <h1 className="mt-6 text-3xl font-bold tracking-[-0.02em] sm:text-4xl">{stack.name}</h1>
       <p className="mt-2 max-w-2xl text-lg text-muted-foreground">{stack.description}</p>
+      <div className="mt-4"><SaveButton kind="stacks" slug={stack.slug} name={stack.name} /></div>
       <ul className="mt-4 flex flex-wrap gap-2 text-xs">
         <li className="rounded-full bg-accent px-3 py-1 text-accent-foreground">{stack.tagline}</li>
         <li className="rounded-full bg-surface-raised px-3 py-1">Level: {difficultyLabels[stack.level]}</li>

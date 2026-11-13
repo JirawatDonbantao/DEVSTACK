@@ -13,7 +13,8 @@ describe("SiteHeader", () => {
     const labels = [...nav.querySelectorAll("a")].map((link) => link.textContent);
     expect(labels).toEqual(["Explore", "Stacks", "Compare", "Help me choose"]);
     expect(screen.getAllByRole("link", { name: "Explore" })[0]).toHaveAttribute("aria-current", "page");
-    expect(screen.queryByRole("link", { name: /find my stack|favorites|learn|saved/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /find my stack|learn/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Saved" })).toHaveAttribute("href", "/favorites");
   });
 
   it("opens an accessible mobile menu", async () => {
