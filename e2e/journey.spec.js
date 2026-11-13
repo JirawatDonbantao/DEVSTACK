@@ -54,3 +54,20 @@ test("starter stacks link to the tools they use", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1, name: "PostgreSQL" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Used in starter stacks" })).toBeVisible();
 });
+
+test("Back to results returns to the same list position, and only when the tool was opened from it", async ({ page }) => {
+  await page.goto("/technologies?role=data");
+  await page.evaluate(() => window.scrollTo(0, 400));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
+  await page.getByRole("link", { name: "Redis", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Redis" })).toBeVisible();
+  await page.getByRole("link", { name: "← Back to results" }).click();
+  await expect(page).toHaveURL(/role=data/);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
+
+  await page.goto("/stacks/react-python-api");
+  await page.getByRole("link", { name: "React", exact: true }).first().click();
+  await expect(page.getByRole("heading", { level: 1, name: "React" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "← Explore tools" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "← Back to results" })).toHaveCount(0);
+});

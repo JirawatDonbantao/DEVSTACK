@@ -107,7 +107,7 @@ export default async function TechnologyPage({ params }) {
 
   return (
     <article className="mx-auto w-full max-w-3xl px-5 pb-28 pt-8 sm:px-8">
-      <BackToResults className="text-sm font-medium text-primary hover:underline" />
+      <BackToResults slug={technology.slug} className="text-sm font-medium text-primary hover:underline" />
 
       <header className="mt-6 flex flex-col gap-5 sm:flex-row sm:items-start">
         <TechMark name={technology.name} size="lg" />
