@@ -3,7 +3,7 @@ const { expect, test } = require("@playwright/test");
 const connectedRoutes = [
   ["/", "Choose your project’s tools."],
   ["/about", "About DEVSTACK"],
-  ["/builder", "Stack builder isn’t available yet."],
+  ["/builder", "Stack Builder"],
   ["/compare", "Compare tools"],
   ["/favorites", "Saved"],
   ["/learning-paths", "Learning paths isn’t available yet."],

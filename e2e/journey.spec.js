@@ -126,3 +126,21 @@ test("saved tools and stacks survive a reload and can be removed", async ({ page
   await page.getByRole("button", { name: "Remove Portfolio or blog from saved" }).click();
   await expect(page.getByText("Nothing saved yet.")).toBeVisible();
 });
+
+test("Stack Builder checks pairs, never assumes unknown pairs work, and keeps the stack in the URL", async ({ page }) => {
+  await page.goto("/stacks/nextjs-fullstack");
+  await page.getByRole("link", { name: "Open in Builder" }).click();
+  await expect(page).toHaveURL(/\/builder\?frontend=nextjs&database=postgresql&orm=drizzle&hosting=vercel$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Stack Builder" })).toBeVisible();
+  await expect(page.getByText("PostgreSQL + Drizzle ORM")).toBeVisible();
+
+  await page.getByLabel("UI styling").selectOption("shadcn");
+  await page.getByLabel("Browser UI").selectOption("vue");
+  await page.getByRole("button", { name: "Check my stack" }).click();
+  await expect(page).toHaveURL(/frontend=vue/);
+  await expect(page.getByText("Vue + shadcn/ui")).toBeVisible();
+  await expect(page.getByText("Doesn’t fit").first()).toBeVisible();
+  await expect(page.getByText(/No information yet for \d+ pair/)).toBeVisible();
+  await page.reload();
+  await expect(page.getByLabel("UI styling")).toHaveValue("shadcn");
+});

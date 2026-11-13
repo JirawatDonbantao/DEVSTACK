@@ -44,6 +44,7 @@ export default function AboutPage() {
             <li><Link href="/compare" className="font-medium text-primary hover:underline">Compare two or three tools</Link> side by side and share the link.</li>
             <li><Link href="/stacks" className="font-medium text-primary hover:underline">Start from {listStarterStacks().length} starter stacks</Link> that explain why each tool is there.</li>
             <li><Link href="/recommend" className="font-medium text-primary hover:underline">Answer three questions</Link> and get a suggested starter stack with reasons.</li>
+            <li><Link href="/builder" className="font-medium text-primary hover:underline">Build your own stack</Link> and see which tools work together, need setup, or don’t fit.</li>
           </ul>
         </Section>
 

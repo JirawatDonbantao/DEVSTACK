@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Bookmark, Boxes, GitCompareArrows, Layers3, Menu, Route, Sparkles } from "lucide-react";
+import { Bookmark, Boxes, GitCompareArrows, Layers3, Menu, Puzzle, Route, Sparkles } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { ThemeToggle } from "@/components/common/theme-toggle";
 import { useSaved } from "@/components/saved/saved-store";
@@ -9,11 +9,12 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 
-// Only destinations that work. Add Learn/Saved back when those features ship.
+// Only destinations that work. Add Learn back when learning paths ship.
 const navigation = [
   { href: "/technologies", label: "Explore", icon: Boxes },
   { href: "/stacks", label: "Stacks", icon: Layers3 },
   { href: "/compare", label: "Compare", icon: GitCompareArrows },
+  { href: "/builder", label: "Builder", icon: Puzzle },
   { href: "/recommend", label: "Help me choose", icon: Sparkles },
 ];
 
