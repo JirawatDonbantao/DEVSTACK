@@ -43,6 +43,8 @@ export default function AboutPage() {
             <li><Link href="/technologies" className="font-medium text-primary hover:underline">Explore {tools.length} tools</Link> by the part of the app they handle.</li>
             <li><Link href="/compare" className="font-medium text-primary hover:underline">Compare two or three tools</Link> side by side and share the link.</li>
             <li><Link href="/stacks" className="font-medium text-primary hover:underline">Start from {listStarterStacks().length} starter stacks</Link> that explain why each tool is there.</li>
+            <li><Link href="/recommend" className="font-medium text-primary hover:underline">Answer three questions</Link> and get a suggested starter stack with reasons.</li>
+            <li><Link href="/builder" className="font-medium text-primary hover:underline">Build your own stack</Link> and see which tools work together, need setup, or don’t fit.</li>
           </ul>
         </Section>
 
@@ -53,7 +55,7 @@ export default function AboutPage() {
         </Section>
 
         <Section title="Privacy">
-          <p>There are no accounts. Tools you pick with “+ Compare” are kept in this browser tab only and disappear when you close it.</p>
+          <p>There are no accounts. Tools you pick with “+ Compare” are kept in this browser tab only. Items you Save are kept in this browser’s local storage and never sent to a server.</p>
         </Section>
 
         <Section title="How it is built">

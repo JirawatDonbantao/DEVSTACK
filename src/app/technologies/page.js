@@ -28,13 +28,15 @@ function Chip({ href, active, children }) {
 // Server Component: reads the URL, filters on the server and sends finished HTML.
 // Only the Compare buttons and the "remember this list" helper run in the browser.
 export default async function TechnologiesPage({ searchParams }) {
-  const query = parseExploreQuery(await searchParams);
+  const params = await searchParams;
+  const query = parseExploreQuery(params);
   const all = listTechnologies();
   const results = searchTechnologies(all, query);
   const hasFilters = Boolean(query.role);
 
+  // key: rebuild the content when the URL changes, so a machine-translated page never keeps stale text.
   return (
-    <div className="mx-auto w-full max-w-6xl px-5 pb-28 pt-10 sm:px-8">
+    <div key={JSON.stringify(params)} className="mx-auto w-full max-w-6xl px-5 pb-28 pt-10 sm:px-8">
       <Suspense fallback={null}><RememberListUrl /></Suspense>
       <h1 className="text-3xl font-bold tracking-[-0.02em] sm:text-4xl">Find the right tool</h1>
       <p className="mt-2 text-muted-foreground">{all.length} tools · Browse by the job they do.</p>
@@ -42,7 +44,7 @@ export default async function TechnologiesPage({ searchParams }) {
       <Form action="/technologies" className="mt-6 flex max-w-2xl flex-col gap-2 sm:flex-row sm:items-end">
         <div className="flex-1">
           <label htmlFor="explore-q" className="mb-1.5 block text-sm font-medium">Search tools</label>
-          <input id="explore-q" name="q" type="search" defaultValue={query.q} placeholder="Name, role or keyword"
+          <input key={query.q} id="explore-q" name="q" type="search" defaultValue={query.q} placeholder="Name, role or keyword"
             aria-invalid={query.queryTooLong || undefined} aria-describedby={query.queryTooLong ? "q-error" : undefined}
             className="h-12 w-full rounded-[var(--radius)] border border-border bg-surface px-4 text-base outline-none placeholder:text-muted-foreground focus:border-primary" />
         </div>
@@ -61,8 +63,12 @@ export default async function TechnologiesPage({ searchParams }) {
       </nav>
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
-        <p role="status" className="text-sm font-medium">{results.length === 1 ? "1 tool" : `${results.length} tools`}</p>
-        <div className="flex items-center gap-1 text-sm" aria-label="Sort">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <p role="status" key={results.length} className="text-sm font-medium">{results.length === 1 ? "1 tool" : `${results.length} tools`}</p>
+          {results.length > 0 && query.q ? <Link href={exploreHref({ role: query.role, sort: query.sort })} scroll={false} className="inline-flex min-h-9 items-center text-sm text-primary hover:underline">Clear search</Link> : null}
+          {results.length > 0 && hasFilters ? <Link href={exploreHref({ q: query.q, sort: query.sort })} scroll={false} className="inline-flex min-h-9 items-center text-sm text-primary hover:underline">Clear filters</Link> : null}
+        </div>
+        <div className="flex items-center gap-1 text-sm" role="group" aria-label="Sort">
           <span className="mr-1 text-muted-foreground">Sort:</span>
           {sortOptions.map((option) => (
             <Link key={option.id} href={exploreHref({ ...query, sort: option.id })} scroll={false} aria-current={query.sort === option.id ? "true" : undefined}

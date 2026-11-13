@@ -11,9 +11,10 @@ describe("SiteHeader", () => {
     render(<SiteHeader />);
     const nav = screen.getByRole("navigation", { name: "Primary navigation" });
     const labels = [...nav.querySelectorAll("a")].map((link) => link.textContent);
-    expect(labels).toEqual(["Explore", "Stacks", "Compare"]);
+    expect(labels).toEqual(["Explore", "Stacks", "Compare", "Builder", "Help me choose"]);
     expect(screen.getAllByRole("link", { name: "Explore" })[0]).toHaveAttribute("aria-current", "page");
-    expect(screen.queryByRole("link", { name: /find my stack|favorites|learn/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /find my stack|learn/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Saved" })).toHaveAttribute("href", "/favorites");
   });
 
   it("opens an accessible mobile menu", async () => {
@@ -21,6 +22,6 @@ describe("SiteHeader", () => {
     await userEvent.click(screen.getByRole("button", { name: "Open navigation menu" }));
     const dialog = screen.getByRole("dialog", { name: "Navigation menu" });
     expect(dialog).toBeInTheDocument();
-    expect(dialog.querySelectorAll("a")).toHaveLength(3);
+    expect(dialog.querySelectorAll("a")).toHaveLength(5);
   });
 });

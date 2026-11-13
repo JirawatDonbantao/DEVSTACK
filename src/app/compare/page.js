@@ -63,14 +63,16 @@ function Presets() {
 }
 
 export default async function ComparePage({ searchParams }) {
-  const { items } = await searchParams;
+  const params = await searchParams;
+  const { items } = params;
   const { technologies, notices, differentJobs } = parseCompareItems(items);
   const slugs = technologies.map((technology) => technology.slug);
   const options = listTechnologies().map((t) => ({ slug: t.slug, name: t.name, roles: t.roles.map((role) => role.label).join(", ") }));
   const anyRated = technologies.some((technology) => technology.reviewed);
 
+  // key: rebuild the content when the URL changes, so a machine-translated page never keeps stale text.
   return (
-    <div className="mx-auto w-full max-w-6xl px-5 pb-20 pt-10 sm:px-8">
+    <div key={JSON.stringify(params)} className="mx-auto w-full max-w-6xl px-5 pb-20 pt-10 sm:px-8">
       <h1 className="text-3xl font-bold tracking-[-0.02em] sm:text-4xl">Compare tools</h1>
       <p className="mt-2 max-w-2xl text-muted-foreground">Put two or three options side by side. There is no overall winner: choose by the job and the trade-off that matters to your project.</p>
 

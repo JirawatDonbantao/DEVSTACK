@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { CompareToggle } from "@/components/compare/compare-toggle";
+import { SaveButton } from "@/components/saved/save-button";
 import { Button } from "@/components/ui/button";
 import { BackToResults } from "@/components/technology/remember-list-url";
 import { TechMark } from "@/components/technology/tech-mark";
@@ -43,7 +44,7 @@ function ReviewedContent({ reviewed }) {
           {reviewed.facts.map((fact) => (
             <li key={fact.text} className="leading-7">
               {fact.text}{" "}
-              {fact.sourceNumbers.map((number) => <a key={number} href={`#source-${number}`} className="ml-1 whitespace-nowrap text-xs font-semibold text-primary hover:underline">Source {number}</a>)}
+              {fact.sourceNumbers.map((number) => <a key={number} href={`#source-${number}`} className="ml-1 inline-block whitespace-nowrap py-1 text-xs font-semibold text-primary hover:underline">Source {number}</a>)}
             </li>
           ))}
         </ul>
@@ -107,7 +108,7 @@ export default async function TechnologyPage({ params }) {
 
   return (
     <article className="mx-auto w-full max-w-3xl px-5 pb-28 pt-8 sm:px-8">
-      <BackToResults className="text-sm font-medium text-primary hover:underline" />
+      <BackToResults slug={technology.slug} className="inline-flex min-h-11 items-center text-sm font-medium text-primary hover:underline" />
 
       <header className="mt-6 flex flex-col gap-5 sm:flex-row sm:items-start">
         <TechMark name={technology.name} size="lg" />
@@ -127,6 +128,7 @@ export default async function TechnologyPage({ params }) {
         <Button asChild size="lg"><a href={technology.documentation} target="_blank" rel="noopener noreferrer">Read {technology.name} documentation<ExternalLink className="size-4" aria-hidden="true" /></a></Button>
         {websiteDiffers ? <Button asChild size="lg" variant="secondary"><a href={technology.website} target="_blank" rel="noopener noreferrer">Visit website<ExternalLink className="size-4" aria-hidden="true" /></a></Button> : null}
         <CompareToggle slug={technology.slug} name={technology.name} className="min-h-11 px-3.5 text-sm" />
+        <SaveButton kind="tools" slug={technology.slug} name={technology.name} />
       </div>
 
       <div className="mt-8 grid gap-8">

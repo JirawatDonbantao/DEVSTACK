@@ -22,7 +22,8 @@ export function CompareToggle({ slug, name, className }) {
       )}
     >
       {selected ? <Check className="size-3.5" aria-hidden="true" /> : <Plus className="size-3.5" aria-hidden="true" />}
-      {selected ? "Added" : "Compare"}
+      {/* key: replace the label element instead of editing its text, so translated pages update too */}
+      <span key={selected ? "added" : "add"}>{selected ? "Added" : "Compare"}</span>
       <span className="sr-only"> {name}</span>
     </button>
   );

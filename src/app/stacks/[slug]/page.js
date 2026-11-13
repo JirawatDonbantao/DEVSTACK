@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowDown, ArrowRight } from "lucide-react";
+import { SaveButton } from "@/components/saved/save-button";
 import { TechMark } from "@/components/technology/tech-mark";
 import { difficultyLabels } from "@/lib/technologies";
 import { getStarterStack, listStarterStacks } from "@/lib/starter-stacks";
+import { builderHrefForTools } from "@/lib/builder";
 
 export const dynamicParams = false;
 
@@ -22,9 +24,13 @@ export default async function StackPage({ params }) {
 
   return (
     <article className="mx-auto w-full max-w-6xl px-5 pb-20 pt-8 sm:px-8">
-      <Link href="/stacks" className="text-sm font-medium text-primary hover:underline">← All starter stacks</Link>
+      <Link href="/stacks" className="inline-flex min-h-11 items-center text-sm font-medium text-primary hover:underline">← All starter stacks</Link>
       <h1 className="mt-6 text-3xl font-bold tracking-[-0.02em] sm:text-4xl">{stack.name}</h1>
       <p className="mt-2 max-w-2xl text-lg text-muted-foreground">{stack.description}</p>
+      <div className="mt-4 flex flex-wrap gap-3">
+        <SaveButton kind="stacks" slug={stack.slug} name={stack.name} />
+        <Link href={builderHrefForTools(stack.tools.map((tool) => tool.slug))} className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-border px-3.5 text-sm font-semibold text-muted-foreground hover:border-primary hover:text-foreground">Open in Builder</Link>
+      </div>
       <ul className="mt-4 flex flex-wrap gap-2 text-xs">
         <li className="rounded-full bg-accent px-3 py-1 text-accent-foreground">{stack.tagline}</li>
         <li className="rounded-full bg-surface-raised px-3 py-1">Level: {difficultyLabels[stack.level]}</li>
