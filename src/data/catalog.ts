@@ -89,7 +89,7 @@ const specs: TechnologySpec[] = [
 
   ["tailwindcss", "Tailwind CSS", "ui", "a utility-first CSS framework for composing custom interfaces.", "beginner", ["CSS"], ["Web App", "Design System"], 5],
   ["bootstrap", "Bootstrap", "ui", "a component-oriented CSS toolkit for rapidly assembling interfaces.", "beginner", ["CSS", "JavaScript"], ["Prototype", "Dashboard"], 5],
-  ["shadcn", "shadcn/ui", "ui", "a collection of accessible component source code for React projects.", "intermediate", ["TypeScript", "React"], ["Web App", "Design System"], 5],
+  ["shadcn", "shadcn/ui", "ui", "a collection of accessible component source code for React projects.", "intermediate", ["TypeScript"], ["Web App", "Design System"], 5],
   ["materialui", "Material UI", "ui", "a React component library implementing Material Design.", "beginner", ["JavaScript", "TypeScript"], ["Dashboard", "Web App"], 5],
   ["chakraui", "Chakra UI", "ui", "an accessible React component system with style props.", "beginner", ["JavaScript", "TypeScript"], ["Web App", "Prototype"], 4],
   ["antdesign", "Ant Design", "ui", "an extensive React UI system for data-heavy business applications.", "intermediate", ["JavaScript", "TypeScript"], ["Dashboard", "Enterprise"], 4],
