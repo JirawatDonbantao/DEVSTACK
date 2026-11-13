@@ -63,8 +63,8 @@ export default async function TechnologiesPage({ searchParams }) {
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <p role="status" className="text-sm font-medium">{results.length === 1 ? "1 tool" : `${results.length} tools`}</p>
-          {results.length > 0 && query.q ? <Link href={exploreHref({ role: query.role, sort: query.sort })} scroll={false} className="text-sm text-primary hover:underline">Clear search</Link> : null}
-          {results.length > 0 && hasFilters ? <Link href={exploreHref({ q: query.q, sort: query.sort })} scroll={false} className="text-sm text-primary hover:underline">Clear filters</Link> : null}
+          {results.length > 0 && query.q ? <Link href={exploreHref({ role: query.role, sort: query.sort })} scroll={false} className="inline-flex min-h-9 items-center text-sm text-primary hover:underline">Clear search</Link> : null}
+          {results.length > 0 && hasFilters ? <Link href={exploreHref({ q: query.q, sort: query.sort })} scroll={false} className="inline-flex min-h-9 items-center text-sm text-primary hover:underline">Clear filters</Link> : null}
         </div>
         <div className="flex items-center gap-1 text-sm" role="group" aria-label="Sort">
           <span className="mr-1 text-muted-foreground">Sort:</span>

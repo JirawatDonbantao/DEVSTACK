@@ -44,7 +44,7 @@ function ReviewedContent({ reviewed }) {
           {reviewed.facts.map((fact) => (
             <li key={fact.text} className="leading-7">
               {fact.text}{" "}
-              {fact.sourceNumbers.map((number) => <a key={number} href={`#source-${number}`} className="ml-1 whitespace-nowrap text-xs font-semibold text-primary hover:underline">Source {number}</a>)}
+              {fact.sourceNumbers.map((number) => <a key={number} href={`#source-${number}`} className="ml-1 inline-block whitespace-nowrap py-1 text-xs font-semibold text-primary hover:underline">Source {number}</a>)}
             </li>
           ))}
         </ul>
@@ -108,7 +108,7 @@ export default async function TechnologyPage({ params }) {
 
   return (
     <article className="mx-auto w-full max-w-3xl px-5 pb-28 pt-8 sm:px-8">
-      <BackToResults slug={technology.slug} className="text-sm font-medium text-primary hover:underline" />
+      <BackToResults slug={technology.slug} className="inline-flex min-h-11 items-center text-sm font-medium text-primary hover:underline" />
 
       <header className="mt-6 flex flex-col gap-5 sm:flex-row sm:items-start">
         <TechMark name={technology.name} size="lg" />

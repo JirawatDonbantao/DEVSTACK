@@ -24,7 +24,7 @@ export default async function StackPage({ params }) {
 
   return (
     <article className="mx-auto w-full max-w-6xl px-5 pb-20 pt-8 sm:px-8">
-      <Link href="/stacks" className="text-sm font-medium text-primary hover:underline">← All starter stacks</Link>
+      <Link href="/stacks" className="inline-flex min-h-11 items-center text-sm font-medium text-primary hover:underline">← All starter stacks</Link>
       <h1 className="mt-6 text-3xl font-bold tracking-[-0.02em] sm:text-4xl">{stack.name}</h1>
       <p className="mt-2 max-w-2xl text-lg text-muted-foreground">{stack.description}</p>
       <div className="mt-4 flex flex-wrap gap-3">

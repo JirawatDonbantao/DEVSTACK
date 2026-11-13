@@ -45,7 +45,7 @@ export default async function BuilderPage({ searchParams }) {
         ))}
         <div className="flex flex-wrap items-center gap-3 sm:col-span-2 lg:col-span-3">
           <Button type="submit" size="lg">Check my stack</Button>
-          {tools.length > 0 ? <Link href="/builder" className="text-sm text-primary hover:underline">Start over</Link> : null}
+          {tools.length > 0 ? <Link href="/builder" className="inline-flex min-h-11 items-center text-sm text-primary hover:underline">Start over</Link> : null}
         </div>
       </Form>
 
