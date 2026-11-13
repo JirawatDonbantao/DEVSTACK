@@ -68,11 +68,13 @@ function Result({ result, best }) {
 // Server Component: the answers travel in the URL (?type=&level=&lang=), so results can be shared and
 // the form works without JavaScript. The scoring rules live in lib/stack-recommender.ts.
 export default async function RecommendPage({ searchParams }) {
-  const { answers, complete, notice } = parseRecommendAnswers(await searchParams);
+  const params = await searchParams;
+  const { answers, complete, notice } = parseRecommendAnswers(params);
   const results = complete ? recommendStacks(answers) : [];
 
+  // key: rebuild the content when the URL changes, so a machine-translated page never keeps stale text.
   return (
-    <div className="mx-auto w-full max-w-4xl px-5 pb-20 pt-10 sm:px-8">
+    <div key={JSON.stringify(params)} className="mx-auto w-full max-w-4xl px-5 pb-20 pt-10 sm:px-8">
       <h1 className="text-3xl font-bold tracking-[-0.02em] sm:text-4xl">Help me choose</h1>
       <p className="mt-2 max-w-2xl text-muted-foreground">Answer three questions. We suggest a starter stack and explain why, including what does not fit.</p>
       {notice ? <p className="mt-4 rounded-md bg-warning-surface px-3 py-2 text-sm text-warning">{notice}</p> : null}

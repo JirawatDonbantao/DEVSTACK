@@ -18,9 +18,9 @@ export function CopyLinkButton() {
     <span className="inline-flex items-center gap-3">
       <Button variant="secondary" onClick={copy}>
         {status === "copied" ? <Check className="size-4" aria-hidden="true" /> : <Link2 className="size-4" aria-hidden="true" />}
-        {status === "copied" ? "Link copied" : "Copy link"}
+        <span key={status}>{status === "copied" ? "Link copied" : "Copy link"}</span>
       </Button>
-      <span role="status" className="text-sm text-muted-foreground">{status === "failed" ? "Couldn’t copy. Copy the address bar instead." : ""}</span>
+      <span role="status" className="text-sm text-muted-foreground">{status === "failed" ? <span key="failed">Couldn’t copy. Copy the address bar instead.</span> : null}</span>
     </span>
   );
 }

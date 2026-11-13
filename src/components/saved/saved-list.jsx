@@ -30,7 +30,7 @@ export function SavedList({ tools, stacks }) {
     <div className="mt-8 grid gap-10">
       <section aria-labelledby="saved-tools">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="saved-tools" className="text-xl font-semibold">Tools ({savedTools.length})</h2>
+          <h2 id="saved-tools" key={savedTools.length} className="text-xl font-semibold">Tools ({savedTools.length})</h2>
           {compareSlugs.length >= 2 ? <Button asChild size="sm"><Link href={`/compare?items=${compareSlugs.join(",")}`}>Compare {savedTools.length > 3 ? "first 3" : "these"}</Link></Button> : null}
         </div>
         {savedTools.length > 0 ? (
@@ -53,7 +53,7 @@ export function SavedList({ tools, stacks }) {
       </section>
 
       <section aria-labelledby="saved-stacks">
-        <h2 id="saved-stacks" className="text-xl font-semibold">Starter stacks ({savedStacks.length})</h2>
+        <h2 id="saved-stacks" key={savedStacks.length} className="text-xl font-semibold">Starter stacks ({savedStacks.length})</h2>
         {savedStacks.length > 0 ? (
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {savedStacks.map((stack) => (

@@ -21,13 +21,15 @@ const statusStyle = {
 // Server Component: choices are plain <select>s in a GET form, so the stack is in the URL and can be shared.
 // The checking rules live in lib/builder.ts; the pair notes in data/compatibility.ts.
 export default async function BuilderPage({ searchParams }) {
-  const { selection, notices } = parseBuilder(await searchParams);
+  const params = await searchParams;
+  const { selection, notices } = parseBuilder(params);
   const { tools, known, unknown, tips } = checkStack(selection);
   const counts = { conflict: 0, setup: 0, works: 0 };
   for (const pair of known) counts[pair.status] += 1;
 
+  // key: rebuild the content when the URL changes, so a machine-translated page never keeps stale text.
   return (
-    <div className="mx-auto w-full max-w-5xl px-5 pb-20 pt-10 sm:px-8">
+    <div key={JSON.stringify(params)} className="mx-auto w-full max-w-5xl px-5 pb-20 pt-10 sm:px-8">
       <h1 className="text-3xl font-bold tracking-[-0.02em] sm:text-4xl">Stack Builder</h1>
       <p className="mt-2 max-w-2xl text-muted-foreground">Pick one tool for each part you need, then check which pairs work together. Leave a part empty if your project doesn’t need it.</p>
       {notices.map((notice) => <p key={notice} className="mt-4 rounded-md bg-warning-surface px-3 py-2 text-sm text-warning">{notice}</p>)}

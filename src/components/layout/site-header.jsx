@@ -53,7 +53,7 @@ export function SiteHeader() {
           <Link href="/favorites" aria-label={count > 0 ? `Saved (${count})` : "Saved"} aria-current={isActive(pathname, "/favorites") ? "page" : undefined}
             className="relative inline-flex size-10 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground">
             <Bookmark className="size-4" aria-hidden="true" />
-            {count > 0 ? <span aria-hidden="true" className="absolute right-1 top-1 min-w-4 rounded-full bg-primary px-1 text-center text-[10px] font-semibold leading-4 text-primary-foreground">{count}</span> : null}
+            {count > 0 ? <span key={count} aria-hidden="true" className="absolute right-1 top-1 min-w-4 rounded-full bg-primary px-1 text-center text-[10px] font-semibold leading-4 text-primary-foreground">{count}</span> : null}
           </Link>
           <ThemeToggle />
           <Dialog>

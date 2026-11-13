@@ -38,7 +38,7 @@ export function CompareTray() {
         className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface/95 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] pt-3 shadow-[0_-8px_24px_rgb(0_0_0/0.12)] backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
           <div className="flex min-w-0 flex-1 items-center gap-2">
-            <p className="shrink-0 text-sm font-semibold">Compare <span className="font-normal text-muted-foreground">{items.length}/{MAX_COMPARE}</span></p>
+            <p className="shrink-0 text-sm font-semibold">Compare <span key={items.length} className="font-normal text-muted-foreground">{items.length}/{MAX_COMPARE}</span></p>
             <ul className="flex min-w-0 gap-2 overflow-x-auto">
               {items.map((item) => (
                 <li key={item.slug} className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md bg-surface-raised py-1 pl-2.5 pr-1 text-sm">
@@ -53,7 +53,7 @@ export function CompareTray() {
           <div className="flex items-center justify-between gap-2 sm:justify-end">
             <Button variant="ghost" size="sm" onClick={clear}>Clear</Button>
             {ready
-              ? <Button asChild size="sm"><Link href={compareHref(items.map((item) => item.slug))}>Compare {items.length} tools</Link></Button>
+              ? <Button asChild size="sm"><Link key={items.length} href={compareHref(items.map((item) => item.slug))}>Compare {items.length} tools</Link></Button>
               : <span className="text-xs text-muted-foreground">Pick one more to compare</span>}
           </div>
         </div>
