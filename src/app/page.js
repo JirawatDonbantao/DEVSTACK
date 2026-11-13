@@ -59,6 +59,7 @@ export default function Home() {
             <Button asChild size="lg" className="h-12 px-7"><Link href="/technologies">Explore tools</Link></Button>
             <Button asChild size="lg" variant="ghost" className="h-12 text-primary hover:text-primary"><Link href="/stacks">Browse starter stacks<ArrowRight className="size-4" aria-hidden="true" /></Link></Button>
           </div>
+          <p className="mt-4 text-sm text-muted-foreground">Not sure where to start? <Link href="/recommend" className="font-semibold text-primary hover:underline">Answer 3 questions</Link></p>
         </div>
         <AppPartsDiagram />
       </section>

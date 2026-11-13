@@ -90,3 +90,20 @@ test("the search box follows the URL on Back, and filters can be cleared while r
   await expect(page).toHaveURL(/q=python/);
   await expect(page.getByLabel("Search tools")).toHaveValue("python");
 });
+
+test("Help me choose suggests a stack from three answers and links to it", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Answer 3 questions" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Help me choose" })).toBeVisible();
+  await page.getByLabel(/Web app with accounts and data/).check();
+  await page.getByLabel("I’ve built a small project").check();
+  await page.getByLabel("JavaScript / TypeScript").check();
+  await page.getByRole("button", { name: "Show my stack" }).click();
+  await expect(page).toHaveURL(/type=webapp&level=some&lang=javascript/);
+  await expect(page.getByRole("heading", { level: 3, name: "Next.js full-stack app" })).toBeVisible();
+  await expect(page.getByText("Best fit · Strong match")).toBeVisible();
+  await page.reload();
+  await expect(page.getByLabel("JavaScript / TypeScript")).toBeChecked();
+  await page.getByRole("link", { name: "See the full stack for Next.js full-stack app" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Next.js full-stack app" })).toBeVisible();
+});

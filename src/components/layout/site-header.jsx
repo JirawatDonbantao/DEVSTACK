@@ -1,18 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { Boxes, GitCompareArrows, Layers3, Menu, Route } from "lucide-react";
+import { Boxes, GitCompareArrows, Layers3, Menu, Route, Sparkles } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { ThemeToggle } from "@/components/common/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 
-// v1 shows only destinations that work. Add Learn/Saved/Help me choose back when those features ship.
+// Only destinations that work. Add Learn/Saved back when those features ship.
 const navigation = [
   { href: "/technologies", label: "Explore", icon: Boxes },
   { href: "/stacks", label: "Stacks", icon: Layers3 },
   { href: "/compare", label: "Compare", icon: GitCompareArrows },
+  { href: "/recommend", label: "Help me choose", icon: Sparkles },
 ];
 
 function isActive(pathname, href) {

@@ -2,6 +2,10 @@
 // and says why each one is there. Editorial guidance, not tested deployments. "nextjs-fullstack" and
 // "react-python-api" follow the source-reviewed samples in data/samples/stacks-and-path.ts.
 
+// Answers used by the Recommend questions (lib/stack-recommender.ts).
+export type ProjectTypeId = "content" | "webapp" | "api" | "realtime" | "data-ai" | "enterprise";
+export type LanguageId = "javascript" | "python" | "java";
+
 export type StarterStack = {
   slug: string;
   name: string;
@@ -15,6 +19,8 @@ export type StarterStack = {
   beforeYouUse: string[];
   tradeoffs: string[];
   basedOnReviewedSample: boolean;
+  /** Project types this stack suits, best fit first; and the language the visitor mainly writes in it. */
+  fits: { projectTypes: ProjectTypeId[]; language: LanguageId };
 };
 
 export const starterStacks: StarterStack[] = [
@@ -34,6 +40,7 @@ export const starterStacks: StarterStack[] = [
     beforeYouUse: ["There is no database: content lives in files in your repository.", "A contact form needs a separate form service or a small serverless function."],
     tradeoffs: ["App-like features such as logins or dashboards need extra pieces later.", "Netlify or Cloudflare Pages are equally reasonable hosts for a static site."],
     basedOnReviewedSample: false,
+    fits: { projectTypes: ["content"], language: "javascript" },
   },
   {
     slug: "nextjs-fullstack",
@@ -53,6 +60,7 @@ export const starterStacks: StarterStack[] = [
     beforeYouUse: ["PostgreSQL runs as a separate service (for example Neon or Supabase); Vercel does not host the database.", "Authentication, file uploads and email are separate choices."],
     tradeoffs: ["You need to understand Next.js rendering modes and where code runs.", "Choose a database driver that works with your hosting runtime and test it early."],
     basedOnReviewedSample: true,
+    fits: { projectTypes: ["webapp", "content"], language: "javascript" },
   },
   {
     slug: "react-python-api",
@@ -70,6 +78,7 @@ export const starterStacks: StarterStack[] = [
     beforeYouUse: ["Define the API requests and responses and configure CORS so the browser may call the API.", "A database and hosting are still undecided in this starter."],
     tradeoffs: ["Two projects, two languages and two deployments to keep in sync.", "Errors and authentication must be designed across the HTTP boundary."],
     basedOnReviewedSample: true,
+    fits: { projectTypes: ["data-ai", "webapp"], language: "python" },
   },
   {
     slug: "node-rest-api",
@@ -89,6 +98,7 @@ export const starterStacks: StarterStack[] = [
     beforeYouUse: ["Express leaves validation, error handling and security headers to you.", "Free hosting tiers can sleep, so the first request after a pause is slow."],
     tradeoffs: ["As the API grows, a structured framework such as NestJS may be easier to organise.", "There is no UI: pair it with a frontend or a mobile app."],
     basedOnReviewedSample: false,
+    fits: { projectTypes: ["api"], language: "javascript" },
   },
   {
     slug: "realtime-prototype",
@@ -107,6 +117,7 @@ export const starterStacks: StarterStack[] = [
     beforeYouUse: ["Set up row-level security rules in Supabase before real users sign up.", "Check the free-tier limits for database size and realtime connections."],
     tradeoffs: ["Parts of the app depend on one platform’s services and pricing.", "Moving away later means replacing auth and realtime code."],
     basedOnReviewedSample: false,
+    fits: { projectTypes: ["realtime", "webapp"], language: "javascript" },
   },
   {
     slug: "java-spring-api",
@@ -126,5 +137,6 @@ export const starterStacks: StarterStack[] = [
     beforeYouUse: ["Expect more setup and code than the JavaScript or Python starters.", "A frontend and a hosting platform for the container are separate choices."],
     tradeoffs: ["Hibernate can run unexpected queries, so learn to read the SQL it generates.", "Slower to start a small project than lighter frameworks."],
     basedOnReviewedSample: false,
+    fits: { projectTypes: ["enterprise", "api"], language: "java" },
   },
 ];

@@ -7,7 +7,7 @@ const connectedRoutes = [
   ["/compare", "Compare tools"],
   ["/favorites", "Saved items isn’t available yet."],
   ["/learning-paths", "Learning paths isn’t available yet."],
-  ["/recommend", "Stack recommendations isn’t available yet."],
+  ["/recommend", "Help me choose"],
   ["/stacks", "Start with an example"],
   ["/technologies", "Find the right tool"],
 ];
