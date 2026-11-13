@@ -66,7 +66,7 @@ export default async function TechnologiesPage({ searchParams }) {
           {results.length > 0 && query.q ? <Link href={exploreHref({ role: query.role, sort: query.sort })} scroll={false} className="text-sm text-primary hover:underline">Clear search</Link> : null}
           {results.length > 0 && hasFilters ? <Link href={exploreHref({ q: query.q, sort: query.sort })} scroll={false} className="text-sm text-primary hover:underline">Clear filters</Link> : null}
         </div>
-        <div className="flex items-center gap-1 text-sm" aria-label="Sort">
+        <div className="flex items-center gap-1 text-sm" role="group" aria-label="Sort">
           <span className="mr-1 text-muted-foreground">Sort:</span>
           {sortOptions.map((option) => (
             <Link key={option.id} href={exploreHref({ ...query, sort: option.id })} scroll={false} aria-current={query.sort === option.id ? "true" : undefined}

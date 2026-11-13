@@ -4,11 +4,16 @@ import { ThemeProvider } from "@/components/providers/theme-provider";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Toaster } from "@/components/ui/toaster";
+import { siteUrl } from "@/lib/site-url";
+
+const description = "Understand what each web development tool does, compare trade-offs and start from a stack that fits your project.";
 
 export const metadata = {
-  title: "DEVSTACK — Choose your project's tools",
-  description:
-    "Understand what each web development tool does, compare trade-offs and start from a stack that fits your project.",
+  metadataBase: new URL(siteUrl()),
+  title: { default: "DEVSTACK — Choose your project's tools", template: "%s" },
+  description,
+  openGraph: { type: "website", siteName: "DEVSTACK", title: "DEVSTACK — Choose your project's tools", description, locale: "en_US" },
+  twitter: { card: "summary", title: "DEVSTACK — Choose your project's tools", description },
 };
 
 export default function RootLayout({ children }) {
